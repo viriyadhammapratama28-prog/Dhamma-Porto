@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhamma Seneca. — Visual Artist, Cinematographer & Colorist</title>
+  <meta name="description" content="Portfolio of Dhamma Seneca — visual artist, cinematographer and colorist based in Indonesia." />
+  <meta property="og:title" content="Dhamma Seneca. — Visual Artist, Cinematographer & Colorist" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎞️%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Dynamic Song-Reactive Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700;1,9..144,800&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,700;1,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DYNAMIC THEME VARIABLES (Default: Reference Cobalt Zine)
+       ========================================================================== */
+    :root {
+      --bg-primary: #0B5CF5;
+      --bg-elevated: rgba(255, 255, 255, 0.07);
+      --card-bg: #DCE82A;
+      --card-text: #0B5CF5;
+      --card-muted: rgba(11, 92, 245, 0.78);
+      --card-border: rgba(11, 92, 245, 0.42);
+      --accent-primary: #DCE82A;
+      --accent-label: #FF2A2A;
+      --text-primary: #FFFFFF;
+      --text-body: rgba(255, 255, 255, 0.84);
+      --line-color: rgba(255, 255, 255, 0.45);
+      --shadow-offset: rgba(0, 0, 0, 0.28);
+
+      /* Dynamic Typography Tokens */
+      --font-display: 'Libre Baskerville', Georgia, serif;
+      --font-mono: 'Space Mono', monospace;
+
+      /* Dynamic Portrait Filter, Audio Pulse & Ring Physics */
+      --portrait-filter: grayscale(1) contrast(1.25) brightness(0.98);
+      --ring-speed: 24s;
+      --portrait-glow: rgba(220, 232, 42, 0.18);
+      --audio-pulse: 1;
+    }
+
+    /* Smooth 600ms transitions across theme changes */
+    body,
+    .theme-surface,
+    .theme-card,
+    .theme-text-accent,
+    .theme-text-body,
+    .theme-border,
+    .theme-btn {
+      transition:
+        background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* Allow gentle, comfortable scrolling across all screen sizes */
+    @media (min-width: 1024px) {
+      body {
+        min-height: 100dvh;
+        overflow-y: auto;
+      }
+    }
+
+    .font-editorial {
+      font-family: var(--font-display);
+    }
+
+    .font-tech {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       2. SUBTLE CINEMA TEXTURE & AMBIENT LIGHTING
+       ========================================================================== */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 28% 54%, var(--portrait-glow) 0%, transparent 54%);
+      transition: background 0.65s ease;
+    }
+
+    /* ==========================================================================
+       3. AUDIO-REACTIVE PORTRAIT & VIEWFINDER RETICLE
+       ========================================================================== */
+    .portrait-img {
+      filter: var(--portrait-filter);
+      transition: filter 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-playing .portrait-img {
+      transform: scale(1.035);
+    }
+
+    .audio-halo-ring {
+      transform: scale(var(--audio-pulse));
+      transition: transform 0.09s ease-out, border-color 0.5s ease;
+    }
+
+    @keyframes slowOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbital-ring {
+      animation: slowOrbit var(--ring-speed) linear infinite;
+      animation-play-state: paused;
+    }
+
+    .is-playing .orbital-ring {
+      animation-play-state: running;
+    }
+
+    /* Reactive Equalizer Bars */
+    .eq-bar {
+      transform-origin: bottom;
+      transform: scaleY(0.22);
+      transition: transform 0.08s ease-out;
+    }
+
+    /* ==========================================================================
+       4. NEO-BRUTALIST EDITORIAL CARD & BUTTON INTERACTIONS
+       ========================================================================== */
+    .music-card {
+      --accent-label: var(--card-text); /* label di atas kartu terang harus gelap agar terbaca */
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      box-shadow: 7px 7px 0px var(--shadow-offset);
+    }
+
+    .song-row {
+      border-color: var(--card-border);
+      transition: background-color 0.22s ease;
+    }
+
+    .song-row:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .song-row.active-track {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .play-btn {
+      border: 1.5px solid var(--card-text);
+      color: var(--card-text);
+      background: transparent;
+    }
+
+    .play-btn:hover,
+    .play-btn.active {
+      background-color: var(--card-text);
+      color: var(--card-bg);
+    }
+
+    /* Custom subtle scrollbar inside the FAV MUSIC card */
+    .card-playlist-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .card-playlist-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .card-playlist-scroll::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       5. SPA VIEW TRANSITIONS (Click-based navigation)
+       ========================================================================== */
+    .spa-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .spa-view.active-view {
+      display: flex;
+      animation: viewFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbital-ring { animation: none !important; }
+      .spa-view.active-view { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-white selection:text-black">
+
+  <!-- Hidden HTML5 Audio Element for Real Music Streams & Local MP3s -->
+  <audio id="realAudioPlayer" preload="auto" crossorigin="anonymous"></audio>
+  <!-- Elemen kedua TANPA crossorigin: untuk stream iTunes & fallback file lokal (tidak butuh CORS) -->
+  <audio id="streamAudioPlayer" preload="auto"></audio>
+
+  <!-- Subtle Cinema Film Grain & Ambient Light -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Delicate Corner Viewfinder Registration Marks (+) -->
+  <div class="fixed top-2.5 left-3 text-[10px] opacity-45 pointer-events-none select-none z-30 font-tech">+</div>
+  <div class="fixed top-2.5 right-3 text-[10px] opacity-45 pointer-events-none select-none z-30 font-tech">+</div>
+  <div class="fixed bottom-2.5 left-3 text-[10px] opacity-45 pointer-events-none select-none z-30 font-tech">+</div>
+  <div class="fixed bottom-2.5 right-3 text-[10px] opacity-45 pointer-events-none select-none z-30 font-tech">+</div>
+
+  <!-- ========================================================================
+       PERSISTENT TOP HEADER & NAVIGATION (Home, Work, Contact)
+       ======================================================================== -->
+  <header class="relative z-20 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8">
+    <div class="flex items-center justify-between gap-4 pb-4">
+      <!-- Brand Logo (Returns to Home) -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="text-left group focus:outline-none cursor-pointer"
+        aria-label="Dhamma Seneca Home"
+      >
+        <span
+          class="font-editorial italic font-extrabold text-2xl sm:text-[28px] tracking-tight theme-text-accent inline-block group-hover:opacity-90"
+          style="color: var(--accent-primary);"
+        >
+          Dhamma Seneca.
+        </span>
+      </button>
+
+      <!-- Top-Right Navigation Menu (Home, Work, Contact) -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-3 sm:gap-8">
+        <button
+          type="button"
+          data-nav="home"
+          onclick="navigateTo('home')"
+          class="nav-item font-tech text-xs sm:text-sm font-bold tracking-wide py-1.5 px-2.5 rounded transition-all cursor-pointer"
+          style="color: var(--accent-primary);"
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          data-nav="work"
+          onclick="navigateTo('work')"
+          class="nav-item font-tech text-xs sm:text-sm font-bold tracking-wide py-1.5 px-2.5 rounded transition-all cursor-pointer opacity-75 hover:opacity-100"
+          style="color: var(--accent-primary);"
+        >
+          Work
+        </button>
+        <button
+          type="button"
+          data-nav="contact"
+          onclick="navigateTo('contact')"
+          class="nav-item font-tech text-xs sm:text-sm font-bold tracking-wide py-1.5 px-2.5 rounded transition-all cursor-pointer opacity-75 hover:opacity-100"
+          style="color: var(--accent-primary);"
+        >
+          Contact
+        </button>
+      </nav>
+    </div>
+
+    <!-- Crisp Horizontal Divider Line -->
+    <div class="w-full h-[1px]" style="background-color: var(--line-color);"></div>
+
+    <!-- Viewfinder Telemetry, Live SMPTE Timecode & Persistent Mini-Player Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 text-[10px] sm:text-[11px] font-tech tracking-wider opacity-90">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5">
+          <span id="recDot" class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+          <span id="smpteTimecode" class="tabular-nums">TC 01:00:00:00</span>
+        </span>
+        <span class="hidden md:inline opacity-45">|</span>
+        <span id="themeBadgeTop" class="hidden md:inline uppercase">LUT: COBALT CINEMA</span>
+        <button
+          type="button"
+          id="resetLutBtn"
+          onclick="resetToDefaultTheme()"
+          title="Reset visual palette to original Cobalt Blue & Acid Yellow"
+          class="hidden px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase cursor-pointer hover:opacity-80"
+          style="border-color: var(--line-color); color: var(--accent-primary);"
+        >
+          RESET LUT
+        </button>
+      </div>
+
+      <!-- Persistent Compact Audio Controller (Accessible across Home, Work, Contact) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          onclick="playPreviousTrack()"
+          title="Previous Song (←)"
+          aria-label="Previous Song"
+          class="px-1.5 py-0.5 rounded border text-[10px] font-bold cursor-pointer hover:opacity-85"
+          style="border-color: var(--line-color); color: var(--accent-primary);"
+        >
+          ‹
+        </button>
+        <span id="miniPlayerLabel" class="truncate max-w-[155px] sm:max-w-[260px] opacity-90">
+          READY — SELECT A TRACK
+        </span>
+        <button
+          type="button"
+          onclick="toggleCurrentTrack()"
+          id="miniPlayToggle"
+          class="px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider cursor-pointer hover:opacity-85"
+          style="border-color: var(--accent-primary); color: var(--accent-primary);"
+        >
+          PLAY
+        </button>
+        <button
+          type="button"
+          onclick="playNextTrack()"
+          title="Next Song (→)"
+          aria-label="Next Song"
+          class="px-1.5 py-0.5 rounded border text-[10px] font-bold cursor-pointer hover:opacity-85"
+          style="border-color: var(--line-color); color: var(--accent-primary);"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN VIEWPORT CONTAINER (SPA Views: Home, Work, Contact)
+       ======================================================================== -->
+  <main class="relative z-10 flex-1 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-5 lg:py-3 flex items-center">
+
+    <!-- ======================================================================
+         VIEW 1: HOME (Initial Landing View - Reference Layout + Cinema Depth)
+         ====================================================================== -->
+    <section
+      id="view-home"
+      class="spa-view active-view w-full flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 my-auto"
+    >
+      <!-- LEFT COLUMN: Audio-Reactive Circular Portrait & Viewfinder Reticle -->
+      <div class="w-full lg:w-[46%] flex flex-col items-center justify-center">
+        <div class="relative flex items-center justify-center w-[265px] h-[265px] sm:w-[330px] sm:h-[330px] xl:w-[375px] xl:h-[375px]">
+          <!-- Audio-Reactive Outer Concentric Ring -->
+          <div
+            class="audio-halo-ring absolute inset-0 rounded-full border pointer-events-none"
+            style="border-color: rgba(255, 255, 255, 0.68);"
+          ></div>
+
+          <!-- Precision Viewfinder Degree Reticle & Rotating Orbital Arc -->
+          <svg
+            class="orbital-ring absolute -inset-3.5 w-[calc(100%+28px)] h-[calc(100%+28px)] pointer-events-none opacity-50"
+            viewBox="0 0 400 400"
+            fill="none"
+          >
+            <circle
+              cx="200"
+              cy="200"
+              r="195"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-dasharray="6 10 24 10"
+            />
+            <!-- Cardinal Viewfinder Tick Marks -->
+            <line x1="200" y1="0" x2="200" y2="10" stroke="currentColor" stroke-width="1.5" />
+            <line x1="200" y1="390" x2="200" y2="400" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="200" x2="10" y2="200" stroke="currentColor" stroke-width="1.5" />
+            <line x1="390" y1="200" x2="400" y2="200" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+
+          <!-- Circular Artist Portrait with Song-Reactive Color Grade -->
+          <div class="relative w-[84%] h-[84%] rounded-full overflow-hidden shadow-2xl bg-neutral-900">
+            <img
+              id="artistPortrait"
+              src="assets/foto-profil/default.jpg"
+              onerror="handlePortraitFallback(this)"
+              alt="Dhamma Seneca — Visual Artist & Cinematographer"
+              class="portrait-img w-full h-full object-cover object-center"
+            />
+            <!-- Subtle Cinema Optical Vignette -->
+            <div class="absolute inset-0 rounded-full shadow-[inset_0_0_32px_rgba(0,0,0,0.45)] pointer-events-none"></div>
+          </div>
+
+          <!-- Top-Left Optical Focal Tag -->
+          <div
+            class="hidden sm:block absolute -top-2.5 px-2.5 py-0.5 rounded-full text-[9px] font-tech tracking-widest uppercase border backdrop-blur-sm opacity-85"
+            style="background-color: var(--bg-primary); border-color: var(--line-color); color: var(--text-primary);"
+          >
+            <span id="lensSpecTag">ANAMORPHIC // T1.4</span>
+          </div>
+
+          <!-- Bottom Floating Lens Mood Tag -->
+          <div
+            class="absolute -bottom-3 px-3.5 py-1 rounded-full text-[10px] font-tech font-bold tracking-widest uppercase border backdrop-blur-sm"
+            style="background-color: var(--bg-primary); border-color: var(--line-color); color: var(--accent-primary);"
+          >
+            <span id="portraitMoodTag">35MM // COBALT ZINE</span>
+          </div>
+        </div>
+
+        <!-- Quick Action Pill Buttons (Click triggers to Work & Contact) -->
+        <div class="mt-7 flex items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('work')"
+            class="px-4 py-2 rounded-lg font-tech text-xs font-bold tracking-wider uppercase cursor-pointer hover:-translate-y-0.5 transition-transform shadow-md"
+            style="background-color: var(--accent-primary); color: var(--bg-primary);"
+          >
+            Explore Works →
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('contact')"
+            class="px-4 py-2 rounded-lg font-tech text-xs font-bold tracking-wider uppercase border cursor-pointer hover:bg-white/10 transition-colors"
+            style="border-color: var(--line-color); color: var(--text-primary);"
+          >
+            Get In Touch
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Editorial Bio & Song-Reactive "FAV MUSIC" Card -->
+      <div class="w-full lg:w-[52%] flex flex-col justify-center">
+        <!-- Small Coral/Red-Orange Eyebrow Label -->
+        <div
+          class="font-tech text-xs font-bold tracking-widest uppercase mb-1.5"
+          style="color: var(--accent-label);"
+        >
+          / WHO AM I
+        </div>
+
+        <!-- Bold Editorial Name Display -->
+        <h1
+          class="font-editorial font-extrabold text-4xl sm:text-5xl xl:text-[56px] leading-[1.05] tracking-tight mb-3.5"
+          style="color: var(--accent-primary);"
+        >
+          Dhamma Seneca
+        </h1>
+
+        <!-- Two Editorial Bio Paragraphs -->
+        <div class="space-y-2.5 font-tech text-xs sm:text-[13px] leading-relaxed max-w-xl mb-4" style="color: var(--text-body);">
+          <p>
+            A visual artist specializing in the alchemy of post-production and the precision of cinematography. Based in Indonesia, working globally.
+          </p>
+          <p>
+            I don’t just record footage; I curate atmospheres. My work is a study of contrast, pacing, and the unseen details that make a story feel real.
+          </p>
+        </div>
+
+        <!-- FAV MUSIC Interactive Theme-Switching Card (10 Favorite Songs) -->
+        <div class="music-card rounded-xl p-4 sm:p-5 w-full max-w-xl">
+          <!-- Card Header with Live Equalizer & + MP3 Button -->
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="font-tech text-xs font-bold tracking-widest uppercase"
+                style="color: var(--accent-label);"
+              >
+                FAV MUSIC (10)
+              </span>
+              <!-- 4-bar Audio-Reactive Equalizer -->
+              <div class="flex items-end gap-[2.5px] h-3" aria-hidden="true">
+                <span id="eqBar1" class="eq-bar w-[2.5px] h-full rounded-full" style="background-color: var(--card-text);"></span>
+                <span id="eqBar2" class="eq-bar w-[2.5px] h-full rounded-full" style="background-color: var(--card-text);"></span>
+                <span id="eqBar3" class="eq-bar w-[2.5px] h-full rounded-full" style="background-color: var(--card-text);"></span>
+                <span id="eqBar4" class="eq-bar w-[2.5px] h-full rounded-full" style="background-color: var(--card-text);"></span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="trackStatusIndicator" class="hidden sm:inline font-tech text-[10px] font-bold uppercase opacity-75">
+                SELECT TRACK
+              </span>
+              <button
+                type="button"
+                onclick="openMp3Modal()"
+                title="Load full-length local .mp3 files"
+                class="px-2 py-0.5 rounded border font-tech text-[10px] font-bold uppercase tracking-wider cursor-pointer hover:opacity-80 transition-opacity"
+                style="border-color: var(--card-text); color: var(--card-text);"
+              >
+                + MP3
+              </button>
+            </div>
+          </div>
+
+          <!-- NOW PLAYING BAR (Cover Art, Title, Source, Seek Bar, Volume & YT Full Link) -->
+          <div
+            class="rounded-lg border p-2.5 mb-2.5 flex flex-col gap-2"
+            style="border-color: var(--card-border); background-color: rgba(255, 255, 255, 0.16);"
+          >
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <!-- Album Artwork Thumbnail with Vinyl Disc Fallback -->
+                <div
+                  class="relative w-10 h-10 rounded-md overflow-hidden shrink-0 border flex items-center justify-center bg-black/15"
+                  style="border-color: var(--card-border);"
+                >
+                  <img
+                    id="nowPlayingCover"
+                    src=""
+                    alt="Album Artwork"
+                    class="w-full h-full object-cover hidden"
+                  />
+                  <svg id="nowPlayingFallbackDisc" class="w-5 h-5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="2.5"></circle>
+                  </svg>
+                </div>
+
+                <!-- Song Info & Audio Source Pill -->
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span id="nowPlayingTitle" class="font-sans font-bold text-xs sm:text-[13px] truncate">
+                      Purple
+                    </span>
+                    <span
+                      id="audioSourceBadge"
+                      class="shrink-0 px-1.5 py-[1px] rounded text-[8px] font-tech font-bold uppercase tracking-wider"
+                      style="background-color: var(--card-text); color: var(--card-bg);"
+                    >
+                      READY
+                    </span>
+                  </div>
+                  <div id="nowPlayingArtist" class="font-tech text-[10px] truncate opacity-80">
+                    Olivia Rodrigo
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Controls: YouTube Full Link & Volume Mute Toggle -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a
+                  id="ytFullLink"
+                  href="https://www.youtube.com/results?search_query=Purple+Olivia+Rodrigo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Listen to full song on YouTube"
+                  class="px-2 py-1 rounded border font-tech text-[9px] font-bold uppercase tracking-wider hover:opacity-80 transition-opacity"
+                  style="border-color: var(--card-border); color: var(--card-text);"
+                >
+                  YT FULL ↗
+                </a>
+                <button
+                  type="button"
+                  id="volumeToggleBtn"
+                  onclick="toggleMute()"
+                  aria-label="Toggle Mute"
+                  class="p-1.5 rounded border cursor-pointer hover:opacity-80 transition-opacity"
+                  style="border-color: var(--card-border); color: var(--card-text);"
+                >
+                  <svg id="volIconOn" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <svg id="volIconOff" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Clickable Seek / Progress Bar with Elapsed Time -->
+            <div class="flex items-center gap-2">
+              <span id="timeElapsed" class="font-tech text-[9px] font-bold tabular-nums opacity-80">0:00</span>
+              <div
+                id="seekBarContainer"
+                onclick="handleSeekClick(event)"
+                title="Click to seek"
+                class="flex-1 h-1.5 rounded-full overflow-hidden cursor-pointer bg-black/15 relative"
+              >
+                <div
+                  id="musicProgressBar"
+                  class="h-full w-0 transition-all duration-150"
+                  style="background-color: var(--card-text);"
+                ></div>
+              </div>
+              <span id="timeTotal" class="font-tech text-[9px] font-bold tabular-nums opacity-80">0:30</span>
+            </div>
+          </div>
+
+          <!-- 10-Track Scrollable Interactive Playlist Container -->
+          <div
+            id="playlistContainer"
+            class="card-playlist-scroll border rounded-lg overflow-y-auto max-h-[190px] sm:max-h-[205px] divide-y"
+            style="border-color: var(--card-border);"
+          >
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: WORK (Shown only when user clicks "Work")
+         ====================================================================== -->
+    <section
+      id="view-work"
+      class="spa-view w-full flex-col justify-between my-auto py-2"
+    >
+      <!-- Work View Top Bar & Category Filters -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <div
+            class="font-tech text-xs font-bold tracking-widest uppercase mb-1"
+            style="color: var(--accent-label);"
+          >
+            / SELECTED ARCHIVE (2024 — 2026)
+          </div>
+          <h2
+            class="font-editorial font-extrabold text-3xl sm:text-5xl tracking-tight"
+            style="color: var(--accent-primary);"
+          >
+            Selected Works
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-filter="ALL"
+            onclick="filterWorks('ALL')"
+            class="work-filter-btn px-3 py-1.5 rounded-lg border font-tech text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all"
+          >
+            ALL
+          </button>
+          <button
+            type="button"
+            data-filter="PHOTOGRAPHY"
+            onclick="filterWorks('PHOTOGRAPHY')"
+            class="work-filter-btn px-3 py-1.5 rounded-lg border font-tech text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all"
+          >
+            PHOTOGRAPHY
+          </button>
+          <button
+            type="button"
+            data-filter="DESIGN"
+            onclick="filterWorks('DESIGN')"
+            class="work-filter-btn px-3 py-1.5 rounded-lg border font-tech text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all"
+          >
+            DESIGN
+          </button>
+          <button
+            type="button"
+            data-filter="CINEMATOGRAPHY"
+            onclick="filterWorks('CINEMATOGRAPHY')"
+            class="work-filter-btn px-3 py-1.5 rounded-lg border font-tech text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all"
+          >
+            CINEMATOGRAPHY
+          </button>
+          <button
+            type="button"
+            data-filter="COLOR GRADING"
+            onclick="filterWorks('COLOR GRADING')"
+            class="work-filter-btn px-3 py-1.5 rounded-lg border font-tech text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all"
+          >
+            COLOR GRADING
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div
+        id="worksGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pr-1 pb-6"
+      >
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: CONTACT (Shown only when user clicks "Contact")
+         ====================================================================== -->
+    <section
+      id="view-contact"
+      class="spa-view w-full flex-col lg:flex-row items-stretch justify-between gap-8 lg:gap-12 my-auto py-2"
+    >
+      <!-- Left Column: Direct Social & Messaging Channels + Live Studio Status -->
+      <div class="w-full lg:w-[48%] flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span
+              class="font-tech text-xs font-bold tracking-widest uppercase"
+              style="color: var(--accent-label);"
+            >
+              / GET IN TOUCH
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-tech text-[10px] font-bold uppercase"
+              style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="studioLocalClock">IDN STUDIO // --:-- WIB</span>
+            </span>
+          </div>
+
+          <h2
+            class="font-editorial font-extrabold text-3xl sm:text-5xl leading-tight tracking-tight mb-3"
+            style="color: var(--accent-primary);"
+          >
+            Let’s Create Atmospheres
+          </h2>
+          <p class="font-tech text-xs sm:text-[13px] leading-relaxed mb-6 max-w-md" style="color: var(--text-body);">
+            Available for commercial cinematography, music video direction, narrative color grading, and remote DI finishing worldwide.
+          </p>
+        </div>
+
+        <!-- 4 Interactive Contact Links (WhatsApp, Instagram, LinkedIn, Email) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/6285700463771"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-4 rounded-xl border flex flex-col justify-between hover:-translate-y-1 transition-all"
+            style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                WHATSAPP
+              </span>
+              <svg class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </div>
+            <div class="font-tech text-xs font-bold">0857-0046-3771</div>
+            <div class="font-tech text-[10px] opacity-65 mt-0.5">Direct Booking & Chat</div>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="https://instagram.com/v_ryadhamma"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-4 rounded-xl border flex flex-col justify-between hover:-translate-y-1 transition-all"
+            style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                INSTAGRAM
+              </span>
+              <svg class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </div>
+            <div class="font-tech text-xs font-bold">@v_ryadhamma</div>
+            <div class="font-tech text-[10px] opacity-65 mt-0.5">Stills, Reels & BTS</div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/viriyadhammapratama"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-4 rounded-xl border flex flex-col justify-between hover:-translate-y-1 transition-all"
+            style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                LINKEDIN
+              </span>
+              <svg class="w-4 h-4 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </div>
+            <div class="font-tech text-xs font-bold truncate">in/viriyadhammapratama</div>
+            <div class="font-tech text-[10px] opacity-65 mt-0.5">Credits & Representation</div>
+          </a>
+
+          <!-- Email (Copy to Clipboard) -->
+          <button
+            type="button"
+            onclick="copyEmailAddress()"
+            class="text-left group p-4 rounded-xl border flex flex-col justify-between hover:-translate-y-1 transition-all cursor-pointer"
+            style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+          >
+            <div class="flex items-center justify-between mb-3 w-full">
+              <span class="font-tech text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-primary);">
+                EMAIL // COPY
+              </span>
+              <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </div>
+            <div class="font-tech text-xs font-bold truncate w-full">pratamaviriya6@gmail.com</div>
+            <div id="emailCopyHint" class="font-tech text-[10px] opacity-65 mt-0.5">Click to copy address</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Theme-Reactive Project Brief Card -->
+      <div class="w-full lg:w-[48%] flex items-center">
+        <div class="music-card rounded-xl p-5 sm:p-7 w-full">
+          <div class="flex items-center justify-between mb-4">
+            <span
+              class="font-tech text-xs font-bold tracking-widest uppercase"
+              style="color: var(--accent-label);"
+            >
+              / COMMISSION BRIEF
+            </span>
+            <span class="font-tech text-[10px] font-bold uppercase opacity-75">
+              RESPONSE &lt; 24H
+            </span>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block font-tech text-[10px] font-bold uppercase mb-1">Your Name *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Arya Pratama"
+                  name="sender_name"
+                  class="w-full px-3 py-2 rounded-lg text-xs font-tech bg-transparent border focus:outline-none"
+                  style="border-color: var(--card-text); color: var(--card-text);"
+                />
+              </div>
+              <div>
+                <label class="block font-tech text-[10px] font-bold uppercase mb-1">Email Address *</label>
+                <input
+                  type="email"
+                  required
+                  placeholder="arya@studio.id"
+                  name="sender_email"
+                  class="w-full px-3 py-2 rounded-lg text-xs font-tech bg-transparent border focus:outline-none"
+                  style="border-color: var(--card-text); color: var(--card-text);"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-tech text-[10px] font-bold uppercase mb-1">Discipline / Scope</label>
+              <select
+                name="scope"
+                class="w-full px-3 py-2 rounded-lg text-xs font-tech bg-transparent border focus:outline-none"
+                style="border-color: var(--card-text); color: var(--card-text);"
+              >
+                <option value="Cinematography">Director of Photography / Cinematography</option>
+                <option value="Color Grading">Color Grading & Look Development</option>
+                <option value="Music Video">Music Video Visual Direction</option>
+                <option value="Commercial">Commercial / Brand Film</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-tech text-[10px] font-bold uppercase mb-1">Project Treatment / Timeline *</label>
+              <textarea
+                rows="3"
+                required
+                placeholder="Tell me about the mood, shoot dates, and visual references..."
+                name="brief"
+                class="w-full px-3 py-2 rounded-lg text-xs font-tech bg-transparent border focus:outline-none resize-none"
+                style="border-color: var(--card-text); color: var(--card-text);"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-lg font-tech text-xs font-bold uppercase tracking-widest cursor-pointer hover:opacity-90 transition-opacity"
+              style="background-color: var(--card-text); color: var(--card-bg);"
+            >
+              TRANSMIT INQUIRY →
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Banner (Hidden until submit) -->
+          <div id="contactSuccessBox" class="hidden py-8 text-center space-y-3">
+            <div class="inline-block px-3 py-1 rounded-full text-[10px] font-tech font-bold uppercase" style="background-color: var(--card-text); color: var(--card-bg);">
+              EMAIL READY TO SEND
+            </div>
+            <h3 class="font-editorial text-2xl font-bold">Thank you for reaching out.</h3>
+            <p class="font-tech text-xs opacity-80 max-w-sm mx-auto">
+              Your email app should have opened with the brief pre-filled. Press send to deliver it — expect a reply within 24 hours.
+            </p>
+            <button
+              type="button"
+              onclick="resetContactForm()"
+              class="mt-2 px-4 py-1.5 rounded border font-tech text-[11px] font-bold uppercase cursor-pointer"
+              style="border-color: var(--card-text);"
+            >
+              Send Another Brief
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       LOCAL .MP3 FULL-LENGTH TRACK LOADER MODAL
+       ======================================================================== -->
+  <div
+    id="mp3UploadModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+    onclick="if(event.target === this) closeMp3Modal()"
+  >
+    <div
+      class="music-card rounded-2xl max-w-xl w-full p-5 sm:p-6 relative overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div>
+          <span class="font-tech text-[10px] font-bold uppercase tracking-widest" style="color: var(--accent-label);">
+            / LOCAL AUDIO STUDIO
+          </span>
+          <h3 class="font-editorial text-2xl font-extrabold mt-0.5">
+            Load Full-Length .MP3 Files
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeMp3Modal()"
+          class="px-3 py-1 rounded-lg border font-tech text-xs font-bold uppercase cursor-pointer"
+          style="border-color: var(--card-text);"
+        >
+          CLOSE
+        </button>
+      </div>
+
+      <p class="font-tech text-[11px] leading-relaxed opacity-85 mb-3">
+        By default, each track streams official audio previews via Apple Music. If you have full <code>.mp3</code> files on your device, select them below for uninterrupted full-length playback.
+      </p>
+
+      <!-- Bulk Auto-Match File Picker -->
+      <label
+        class="flex items-center justify-center gap-2 w-full py-2.5 px-4 mb-3 rounded-lg font-tech text-xs font-bold uppercase tracking-wider cursor-pointer hover:opacity-90 transition-opacity"
+        style="background-color: var(--card-text); color: var(--card-bg);"
+      >
+        <span>SELECT MULTIPLE .MP3 FILES (AUTO-MATCH)</span>
+        <input
+          type="file"
+          accept="audio/*"
+          multiple
+          onchange="handleBulkMp3Upload(event)"
+          class="hidden"
+        />
+      </label>
+
+      <!-- Individual Slot Assignment List -->
+      <div
+        id="mp3SlotList"
+        class="card-playlist-scroll border rounded-lg max-h-[230px] overflow-y-auto divide-y"
+        style="border-color: var(--card-border);"
+      >
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PROJECT REEL & COLOR GRADE INSPECTOR MODAL (For Work View)
+       ======================================================================== -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+    onclick="if(event.target === this) closeProjectModal()"
+  >
+    <div
+      class="music-card rounded-2xl max-w-2xl w-full p-5 sm:p-7 relative overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div>
+          <span id="modalCategory" class="font-tech text-[10px] font-bold uppercase tracking-widest" style="color: var(--accent-label);">
+            CINEMATOGRAPHY // 2026
+          </span>
+          <h3 id="modalTitle" class="font-editorial text-2xl sm:text-3xl font-extrabold mt-0.5">
+            Project Title
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="px-3 py-1 rounded-lg border font-tech text-xs font-bold uppercase cursor-pointer"
+          style="border-color: var(--card-text);"
+        >
+          ESC / CLOSE
+        </button>
+      </div>
+
+      <!-- Cinema Aspect Ratio Selector & Palette Swatches Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div id="aspectControlGroup" class="flex items-center gap-1.5">
+          <button
+            type="button"
+            id="aspectScopeBtn"
+            onclick="setCinemaAspect('2.39')"
+            class="px-2.5 py-1 rounded text-[10px] font-tech font-bold uppercase cursor-pointer border"
+            style="background-color: var(--card-text); color: var(--card-bg); border-color: var(--card-text);"
+          >
+            2.39:1 SCOPE
+          </button>
+          <button
+            type="button"
+            id="aspectFlatBtn"
+            onclick="setCinemaAspect('1.85')"
+            class="px-2.5 py-1 rounded text-[10px] font-tech font-bold uppercase cursor-pointer border"
+            style="background-color: transparent; color: var(--card-text); border-color: var(--card-text);"
+          >
+            1.85:1 FLAT
+          </button>
+        </div>
+
+        <!-- Clickable Color Grade Palette Swatches -->
+        <div id="modalPaletteSwatches" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- Interactive Frame Preview (Supports both RAW/Grade Slider & Full Photo/Design View) -->
+      <div
+        id="gradeCompareContainer"
+        class="relative rounded-xl overflow-hidden border mb-4 aspect-[21/9] bg-black select-none cursor-ew-resize transition-all duration-300"
+        style="border-color: var(--card-text);"
+      >
+        <!-- Right / Base Layer: FINAL DI GRADE or FULL PHOTO / DESIGN -->
+        <div id="modalFinalGradeLayer" class="absolute inset-0 w-full h-full"></div>
+
+        <!-- Left / Clipped Layer: RAW CAMERA LOG-C (Hidden for pure Photo/Design works) -->
+        <div
+          id="modalRawLogLayer"
+          class="absolute inset-0 w-full h-full"
+          style="clip-path: inset(0 50% 0 0); filter: grayscale(68%) contrast(0.7) brightness(1.14);"
+        ></div>
+
+        <!-- Vertical Draggable Divider Handle -->
+        <div
+          id="gradeSliderHandle"
+          class="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_10px_rgba(0,0,0,0.8)] pointer-events-none"
+          style="left: 50%;"
+        >
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white text-black font-tech text-[10px] font-bold flex items-center justify-center shadow-lg">
+            ↔
+          </div>
+        </div>
+
+        <!-- Letterbox Telemetry Overlays -->
+        <div id="badgeRawLog" class="absolute top-2.5 left-3 px-2 py-0.5 rounded bg-black/65 text-white font-tech text-[9px] tracking-wider pointer-events-none">
+          RAW LOG-C
+        </div>
+        <div id="badgeFinalGrade" class="absolute top-2.5 right-3 px-2 py-0.5 rounded bg-black/65 text-white font-tech text-[9px] tracking-wider pointer-events-none">
+          FINAL DI GRADE
+        </div>
+        <div id="badgeDragHint" class="absolute bottom-2 right-3 px-2 py-0.5 rounded bg-black/60 text-white/90 font-tech text-[9px] tracking-wider pointer-events-none">
+          DRAG SLIDER TO COMPARE
+        </div>
+      </div>
+
+      <!-- Technical Camera / Design / Colorist Metadata -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4 p-3 rounded-xl border" style="border-color: var(--card-border);">
+        <div>
+          <div id="metaLabel1" class="font-tech text-[9px] uppercase opacity-70">CAMERA</div>
+          <div id="modalCamera" class="font-tech text-xs font-bold mt-0.5">Sony Alpha</div>
+        </div>
+        <div>
+          <div id="metaLabel2" class="font-tech text-[9px] uppercase opacity-70">LENS</div>
+          <div id="modalLens" class="font-tech text-xs font-bold mt-0.5">35mm f/1.4</div>
+        </div>
+        <div>
+          <div id="metaLabel3" class="font-tech text-[9px] uppercase opacity-70">COLOR PIPE</div>
+          <div id="modalLut" class="font-tech text-xs font-bold mt-0.5">Kodak 2383</div>
+        </div>
+        <div>
+          <div id="metaLabel4" class="font-tech text-[9px] uppercase opacity-70">ROLE</div>
+          <div id="modalRole" class="font-tech text-xs font-bold mt-0.5">Photographer</div>
+        </div>
+      </div>
+
+      <p id="modalNotes" class="font-tech text-xs leading-relaxed opacity-90">
+        Director's treatment and lighting breakdown notes appear here.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Feedback Banner -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg font-tech text-xs font-bold shadow-xl transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none"
+    style="background-color: var(--accent-primary); color: var(--bg-primary);"
+  >
+    Copied to clipboard!
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC: REAL MUSIC ENGINE, AUDIO VISUALIZER, THEMES & SPA
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       0. PORTRAIT SOURCE & FALLBACK HANDLER
+       ------------------------------------------------------------------------ */
+    const DEFAULT_PORTRAIT_PATH = "assets/foto-profil/default.jpg";
+    const FALLBACK_PORTRAIT_URL = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#171717"/>' +
+      '<text x="200" y="240" font-size="150" font-family="Georgia,serif" font-style="italic" font-weight="700" fill="#DCE82A" text-anchor="middle">DS</text></svg>'
+    );
+
+    function setArtistPortraitSource(src) {
+      const img = document.getElementById("artistPortrait");
+      if (!img) return;
+      img.dataset.fallbackStage = "0";
+      img.src = src || DEFAULT_PORTRAIT_PATH;
+    }
+
+    function handlePortraitFallback(img) {
+      const stage = img.dataset.fallbackStage || "0";
+      if (stage === "0" && !img.src.endsWith("default.jpg")) {
+        img.dataset.fallbackStage = "1";
+        img.src = DEFAULT_PORTRAIT_PATH;
+      } else if (stage !== "2") {
+        img.dataset.fallbackStage = "2";
+        img.src = FALLBACK_PORTRAIT_URL;   // handler sengaja TIDAK dihapus
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       1. INITIAL DEFAULT THEME & 10 FAVORITE TRACKS (Matched to Folder Paths)
+       ------------------------------------------------------------------------ */
+    const DEFAULT_REFERENCE_THEME = {
+      moodName: "Cobalt Cinema",
+      lensTag: "ANAMORPHIC // T1.4",
+      portraitSrc: DEFAULT_PORTRAIT_PATH,
+      bgPrimary: "#0B5CF5",
+      cardBg: "#DCE82A",
+      cardText: "#0B5CF5",
+      cardMuted: "rgba(11, 92, 245, 0.78)",
+      cardBorder: "rgba(11, 92, 245, 0.42)",
+      accentPrimary: "#DCE82A",
+      accentLabel: "#FF2A2A",
+      textPrimary: "#FFFFFF",
+      textBody: "rgba(255, 255, 255, 0.84)",
+      lineColor: "rgba(255, 255, 255, 0.45)",
+      shadowOffset: "rgba(0, 0, 0, 0.28)",
+      fontDisplay: "'Libre Baskerville', Georgia, serif",
+      fontMono: "'Space Mono', monospace",
+      portraitFilter: "grayscale(1) contrast(1.25) brightness(0.98)",
+      portraitGlow: "rgba(220, 232, 42, 0.18)",
+      orbitSpeed: "24s"
+    };
+
+    // Warna foto dikunci agar TIDAK berubah per lagu (dulu: hue-rotate/sepia membuat foto jadi ungu/biru).
+    // Ganti ke "none" untuk warna asli foto, atau ke null untuk mengembalikan filter per-lagu.
+    const FIXED_PORTRAIT_FILTER = DEFAULT_REFERENCE_THEME.portraitFilter;
+
+    // false = langsung pakai preview resmi Apple Music (disarankan untuk deploy publik).
+    // true  = coba file di folder audio/ dulu (hanya kalau Anda menaruh MP3 sendiri di sana).
+    const USE_LOCAL_AUDIO_FOLDER = false;
+
+    const TRACKS = [
+      {
+        id: 0,
+        num: "01",
+        title: "Purple",
+        artist: "Olivia Rodrigo",
+        searchQuery: "Purple Olivia Rodrigo",
+        localPath: "audio/Olivia Rodrigo/Purple/purple.mp3",
+        portraitSrc: "assets/foto-profil/01-purple.jpg",
+        moodName: "Ultraviolet Dusk",
+        lensTag: "COOKE S4 // 35MM",
+        theme: {
+          bgPrimary: "#3B0764",
+          cardBg: "#E9D5FF",
+          cardText: "#3B0764",
+          cardMuted: "rgba(59, 7, 100, 0.76)",
+          cardBorder: "rgba(59, 7, 100, 0.35)",
+          accentPrimary: "#E9D5FF",
+          accentLabel: "#F472B6",
+          textPrimary: "#FAF5FF",
+          textBody: "rgba(250, 245, 255, 0.85)",
+          lineColor: "rgba(233, 213, 255, 0.4)",
+          shadowOffset: "rgba(15, 3, 28, 0.48)",
+          fontDisplay: "'Playfair Display', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.28) hue-rotate(235deg) saturate(1.38) contrast(1.16)",
+          portraitGlow: "rgba(216, 180, 254, 0.26)",
+          orbitSpeed: "18s"
+        },
+        synth: {
+          tempo: 96,
+          wave: "triangle",
+          filterFreq: 1100,
+          notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66]
+        }
+      },
+      {
+        id: 1,
+        num: "02",
+        title: "BLUE",
+        artist: "Billie Eilish",
+        searchQuery: "BLUE Billie Eilish",
+        localPath: "audio/Billie Eilish/blue.mp3",
+        portraitSrc: "assets/foto-profil/02-blue.jpg",
+        moodName: "Abyssal Cyan",
+        lensTag: "ARRI MASTER // 50MM",
+        theme: {
+          bgPrimary: "#061A40",
+          cardBg: "#7DD3FC",
+          cardText: "#061A40",
+          cardMuted: "rgba(6, 26, 64, 0.78)",
+          cardBorder: "rgba(6, 26, 64, 0.35)",
+          accentPrimary: "#7DD3FC",
+          accentLabel: "#38BDF8",
+          textPrimary: "#F0F9FF",
+          textBody: "rgba(240, 249, 255, 0.84)",
+          lineColor: "rgba(125, 211, 252, 0.4)",
+          shadowOffset: "rgba(2, 10, 26, 0.55)",
+          fontDisplay: "'Cormorant Garamond', Georgia, serif",
+          fontMono: "'IBM Plex Mono', monospace",
+          portraitFilter: "contrast(1.22) saturate(1.18) hue-rotate(185deg) brightness(0.95)",
+          portraitGlow: "rgba(56, 189, 248, 0.24)",
+          orbitSpeed: "26s"
+        },
+        synth: {
+          tempo: 88,
+          wave: "sine",
+          filterFreq: 920,
+          notes: [220.00, 261.63, 329.63, 392.00, 329.63, 293.66, 261.63, 196.00]
+        }
+      },
+      {
+        id: 2,
+        num: "03",
+        title: "Risk It All",
+        artist: "Bruno Mars",
+        searchQuery: "Risk It All Bruno Mars",
+        localPath: "audio/Bruno Mars/risk-it-all.mp3",
+        portraitSrc: "assets/foto-profil/03-risk-it-all.jpg",
+        moodName: "Velvet Gold",
+        lensTag: "PANAVISION // 40MM",
+        theme: {
+          bgPrimary: "#4A0E17",
+          cardBg: "#FDE047",
+          cardText: "#4A0E17",
+          cardMuted: "rgba(74, 14, 23, 0.78)",
+          cardBorder: "rgba(74, 14, 23, 0.35)",
+          accentPrimary: "#FDE047",
+          accentLabel: "#FB7185",
+          textPrimary: "#FFFBEB",
+          textBody: "rgba(255, 251, 235, 0.85)",
+          lineColor: "rgba(253, 224, 71, 0.42)",
+          shadowOffset: "rgba(24, 4, 8, 0.52)",
+          fontDisplay: "'DM Serif Display', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.32) saturate(1.3) contrast(1.18)",
+          portraitGlow: "rgba(253, 224, 71, 0.24)",
+          orbitSpeed: "16s"
+        },
+        synth: {
+          tempo: 104,
+          wave: "triangle",
+          filterFreq: 1200,
+          notes: [293.66, 369.99, 440.00, 523.25, 493.88, 440.00, 369.99, 329.63]
+        }
+      },
+      {
+        id: 3,
+        num: "04",
+        title: "Honeybee",
+        artist: "Olivia Rodrigo",
+        searchQuery: "Honeybee Olivia Rodrigo",
+        localPath: "audio/Olivia Rodrigo/Honeybee/honey.mp3",
+        portraitSrc: "assets/foto-profil/04-honeybee.jpg",
+        moodName: "Amber Nectar",
+        lensTag: "CANON K35 // 35MM",
+        theme: {
+          bgPrimary: "#78350F",
+          cardBg: "#FEF08A",
+          cardText: "#78350F",
+          cardMuted: "rgba(120, 53, 15, 0.78)",
+          cardBorder: "rgba(120, 53, 15, 0.38)",
+          accentPrimary: "#FEF08A",
+          accentLabel: "#FDBA74",
+          textPrimary: "#FFFBEB",
+          textBody: "rgba(255, 251, 235, 0.86)",
+          lineColor: "rgba(254, 240, 138, 0.42)",
+          shadowOffset: "rgba(41, 17, 4, 0.48)",
+          fontDisplay: "'Fraunces', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.36) saturate(1.25) contrast(1.1) brightness(1.03)",
+          portraitGlow: "rgba(254, 240, 138, 0.24)",
+          orbitSpeed: "24s"
+        },
+        synth: {
+          tempo: 90,
+          wave: "sine",
+          filterFreq: 1050,
+          notes: [220.00, 277.18, 329.63, 415.30, 440.00, 415.30, 329.63, 277.18]
+        }
+      },
+      {
+        id: 4,
+        num: "05",
+        title: "Brutal",
+        artist: "Olivia Rodrigo",
+        searchQuery: "brutal Olivia Rodrigo",
+        localPath: "audio/Olivia Rodrigo/Brutal/brutal.mp3",
+        portraitSrc: "assets/foto-profil/05-brutal.jpg",
+        moodName: "Crimson Riot",
+        lensTag: "ATLAS ORION // 32MM",
+        theme: {
+          bgPrimary: "#7A0C1E",
+          cardBg: "#FACC15",
+          cardText: "#18181B",
+          cardMuted: "rgba(24, 24, 27, 0.76)",
+          cardBorder: "rgba(24, 24, 27, 0.35)",
+          accentPrimary: "#FACC15",
+          accentLabel: "#FDA4AF",
+          textPrimary: "#FFFFFF",
+          textBody: "rgba(255, 255, 255, 0.86)",
+          lineColor: "rgba(250, 204, 21, 0.42)",
+          shadowOffset: "rgba(0, 0, 0, 0.42)",
+          fontDisplay: "'Syne', sans-serif",
+          fontMono: "'JetBrains Mono', monospace",
+          portraitFilter: "grayscale(1) contrast(1.48) brightness(0.92)",
+          portraitGlow: "rgba(250, 204, 21, 0.24)",
+          orbitSpeed: "10s"
+        },
+        synth: {
+          tempo: 132,
+          wave: "sawtooth",
+          filterFreq: 1350,
+          notes: [164.81, 164.81, 196.00, 220.00, 246.94, 220.00, 196.00, 146.83]
+        }
+      },
+      {
+        id: 5,
+        num: "06",
+        title: "Lilin Kecil",
+        artist: "Monica Christiana",
+        searchQuery: "Lilin Kecil Monica Christiana",
+        localPath: "audio/Monica Christiana/lilin-kecil.mp3",
+        portraitSrc: "assets/foto-profil/06-lilin-kecil.jpg",
+        moodName: "Candlelight Warmth",
+        lensTag: "LEICA R // 50MM",
+        theme: {
+          bgPrimary: "#291D18",
+          cardBg: "#FED7AA",
+          cardText: "#291D18",
+          cardMuted: "rgba(41, 29, 24, 0.76)",
+          cardBorder: "rgba(41, 29, 24, 0.35)",
+          accentPrimary: "#FED7AA",
+          accentLabel: "#FB923C",
+          textPrimary: "#FFF7ED",
+          textBody: "rgba(255, 247, 237, 0.85)",
+          lineColor: "rgba(254, 215, 170, 0.4)",
+          shadowOffset: "rgba(12, 8, 6, 0.55)",
+          fontDisplay: "'Cormorant Garamond', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.35) contrast(1.12) brightness(1.02)",
+          portraitGlow: "rgba(254, 215, 170, 0.24)",
+          orbitSpeed: "30s"
+        },
+        synth: {
+          tempo: 78,
+          wave: "sine",
+          filterFreq: 880,
+          notes: [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66]
+        }
+      },
+      {
+        id: 6,
+        num: "07",
+        title: "Merekah",
+        artist: "Monica Christiana",
+        searchQuery: "Merekah Monica Christiana",
+        localPath: "audio/Monica Christiana/merekah.mp3",
+        portraitSrc: "assets/foto-profil/07-merekah.jpg",
+        moodName: "Botanical Sage",
+        lensTag: "ZEISS SUPER // 35MM",
+        theme: {
+          bgPrimary: "#133A2E",
+          cardBg: "#F7EFE5",
+          cardText: "#133A2E",
+          cardMuted: "rgba(19, 58, 46, 0.76)",
+          cardBorder: "rgba(19, 58, 46, 0.35)",
+          accentPrimary: "#FDE68A",
+          accentLabel: "#FB923C",
+          textPrimary: "#FFFBEB",
+          textBody: "rgba(255, 251, 235, 0.85)",
+          lineColor: "rgba(253, 230, 138, 0.4)",
+          shadowOffset: "rgba(5, 22, 17, 0.45)",
+          fontDisplay: "'Fraunces', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.24) saturate(1.18) contrast(1.08) brightness(1.02)",
+          portraitGlow: "rgba(253, 230, 138, 0.22)",
+          orbitSpeed: "28s"
+        },
+        synth: {
+          tempo: 82,
+          wave: "sine",
+          filterFreq: 950,
+          notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63]
+        }
+      },
+      {
+        id: 7,
+        num: "08",
+        title: "Drop dead",
+        artist: "Olivia Rodrigo",
+        searchQuery: "Drop dead Olivia Rodrigo",
+        localPath: "audio/Olivia Rodrigo/drop-dead.mp3",
+        portraitSrc: "assets/foto-profil/08-drop-dead.jpg",
+        moodName: "Noir Magenta",
+        lensTag: "ANAMORPHIC // 65MM",
+        theme: {
+          bgPrimary: "#1F102B",
+          cardBg: "#F472B6",
+          cardText: "#1F102B",
+          cardMuted: "rgba(31, 16, 43, 0.78)",
+          cardBorder: "rgba(31, 16, 43, 0.35)",
+          accentPrimary: "#F472B6",
+          accentLabel: "#FDE047",
+          textPrimary: "#FDF2F8",
+          textBody: "rgba(253, 242, 248, 0.85)",
+          lineColor: "rgba(244, 114, 182, 0.42)",
+          shadowOffset: "rgba(10, 4, 15, 0.55)",
+          fontDisplay: "'Syne', sans-serif",
+          fontMono: "'JetBrains Mono', monospace",
+          portraitFilter: "contrast(1.32) saturate(1.22) brightness(0.94)",
+          portraitGlow: "rgba(244, 114, 182, 0.24)",
+          orbitSpeed: "13s"
+        },
+        synth: {
+          tempo: 120,
+          wave: "sawtooth",
+          filterFreq: 1280,
+          notes: [196.00, 233.08, 261.63, 293.66, 261.63, 233.08, 196.00, 174.61]
+        }
+      },
+      {
+        id: 8,
+        num: "09",
+        title: "XXL",
+        artist: "LANY",
+        searchQuery: "XXL LANY",
+        localPath: "audio/LANY/xxl.mp3",
+        portraitSrc: "assets/foto-profil/09-xxl.jpg",
+        moodName: "Pacific Highway",
+        lensTag: "KODAK 250D // 28MM",
+        theme: {
+          bgPrimary: "#0F2942",
+          cardBg: "#38BDF8",
+          cardText: "#081826",
+          cardMuted: "rgba(8, 24, 38, 0.78)",
+          cardBorder: "rgba(8, 24, 38, 0.35)",
+          accentPrimary: "#38BDF8",
+          accentLabel: "#FACC15",
+          textPrimary: "#F0F9FF",
+          textBody: "rgba(240, 249, 255, 0.85)",
+          lineColor: "rgba(56, 189, 248, 0.42)",
+          shadowOffset: "rgba(4, 13, 22, 0.5)",
+          fontDisplay: "'Plus Jakarta Sans', sans-serif",
+          fontMono: "'IBM Plex Mono', monospace",
+          portraitFilter: "contrast(1.16) saturate(1.22) brightness(1.02)",
+          portraitGlow: "rgba(56, 189, 248, 0.24)",
+          orbitSpeed: "15s"
+        },
+        synth: {
+          tempo: 112,
+          wave: "triangle",
+          filterFreq: 1250,
+          notes: [293.66, 349.23, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63]
+        }
+      },
+      {
+        id: 9,
+        num: "10",
+        title: "Runaway",
+        artist: "Kanye West",
+        searchQuery: "Runaway Kanye West",
+        localPath: "audio/Kanye West/runaway.mp3",
+        portraitSrc: "assets/foto-profil/10-runaway.jpg",
+        moodName: "Obsidian Symphony",
+        lensTag: "IMAX 65MM // 50MM",
+        theme: {
+          bgPrimary: "#111317",
+          cardBg: "#EAB308",
+          cardText: "#111317",
+          cardMuted: "rgba(17, 19, 23, 0.78)",
+          cardBorder: "rgba(17, 19, 23, 0.38)",
+          accentPrimary: "#EAB308",
+          accentLabel: "#EF4444",
+          textPrimary: "#F8FAFC",
+          textBody: "rgba(248, 250, 252, 0.84)",
+          lineColor: "rgba(234, 179, 8, 0.42)",
+          shadowOffset: "rgba(0, 0, 0, 0.62)",
+          fontDisplay: "'Cinzel', Georgia, serif",
+          fontMono: "'IBM Plex Mono', monospace",
+          portraitFilter: "grayscale(1) contrast(1.42) brightness(0.95)",
+          portraitGlow: "rgba(234, 179, 8, 0.22)",
+          orbitSpeed: "20s"
+        },
+        synth: {
+          tempo: 85,
+          wave: "sine",
+          filterFreq: 1400,
+          notes: [659.25, 659.25, 659.25, 329.63, 622.25, 622.25, 622.25, 311.13]
+        }
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. CURATED PORTFOLIO ARCHIVE DATA (Photography, Design, Cinematography & Color)
+       ------------------------------------------------------------------------ */
+    const PROJECTS = [
+      {
+        id: "photo-nocturne-01",
+        title: "Nocturne Street Study // I",
+        category: "PHOTOGRAPHY",
+        mode: "STILL",
+        year: "2026",
+        role: "Photographer",
+        spec1Label: "CAMERA",
+        spec1: "Sony Alpha Series",
+        spec2Label: "OPTICS / EXIF",
+        spec2: "35mm • f/1.8 • ISO 800",
+        spec3Label: "PROFILE",
+        spec3: "Editorial Night Still",
+        imageSrc: "assets/karya/DSC00006.jpg",
+        palette: ["#0B5CF5", "#1E3A8A", "#DCE82A"],
+        notes: "Captured on location (DSC00006.jpg). Study of nocturnal ambient light, silhouette geometry, and high-contrast shadow retention."
+      },
+      {
+        id: "photo-atmosphere-02",
+        title: "Solitude & Contrast // II",
+        category: "PHOTOGRAPHY",
+        mode: "STILL",
+        year: "2026",
+        role: "Photographer",
+        spec1Label: "CAMERA",
+        spec1: "Sony Alpha Series",
+        spec2Label: "OPTICS / EXIF",
+        spec2: "50mm • f/2.0 • 1/250s",
+        spec3Label: "PROFILE",
+        spec3: "Natural Grain & Tone",
+        imageSrc: "assets/karya/DSC03404.jpg",
+        palette: ["#4A0E17", "#9F1239", "#FDE047"],
+        notes: "Frame DSC03404.jpg — intimate framing focusing on natural directional light, skin texture, and cinematic stillness."
+      },
+      {
+        id: "photo-monolith-03",
+        title: "Urban Perspective // III",
+        category: "PHOTOGRAPHY",
+        mode: "STILL",
+        year: "2025",
+        role: "Photographer",
+        spec1Label: "CAMERA",
+        spec1: "Sony Alpha Series",
+        spec2Label: "OPTICS / EXIF",
+        spec2: "24mm • f/2.8 • ISO 400",
+        spec3Label: "PROFILE",
+        spec3: "Architectural Frame",
+        imageSrc: "assets/karya/DSC07538.jpg",
+        palette: ["#061A40", "#0284C7", "#E0F2FE"],
+        notes: "Frame DSC07538.jpg — wide-angle composition emphasizing structural symmetry, atmospheric haze, and cool tonal balance."
+      },
+      {
+        id: "design-editorial-zine",
+        locked: true,
+        title: "Cobalt & Acid Visual Identity",
+        category: "DESIGN",
+        mode: "DESIGN",
+        year: "2026",
+        role: "Visual & Graphic Designer",
+        spec1Label: "DISCIPLINE",
+        spec1: "Editorial & Poster System",
+        spec2Label: "SOFTWARE",
+        spec2: "Illustrator • Photoshop • Figma",
+        spec3Label: "DELIVERABLE",
+        spec3: "Print Zine & Key Visuals",
+        imageSrc: "assets/design/design-01.jpg",
+        palette: ["#0B5CF5", "#DCE82A", "#FF2A2A"],
+        notes: "Neo-brutalist Swiss editorial grid system pairing high-contrast serif typography with technical monospace telemetry."
+      },
+      {
+        id: "design-cover-art",
+        locked: true,
+        title: "Sonic Atmosphere — Cover Series",
+        category: "DESIGN",
+        mode: "DESIGN",
+        year: "2025",
+        role: "Art Director & Designer",
+        spec1Label: "DISCIPLINE",
+        spec1: "Album Packaging & Typography",
+        spec2Label: "SOFTWARE",
+        spec2: "Photoshop • InDesign",
+        spec3Label: "FORMAT",
+        spec3: "3000×3000px / Vinyl Sleeve",
+        imageSrc: "assets/design/design-02.jpg",
+        palette: ["#3B0764", "#E9D5FF", "#F472B6"],
+        notes: "Custom typographic treatment and halation texture study designed for independent music releases and visual campaigns."
+      },
+      {
+        id: "cinema-kertas-senja",
+        locked: true,
+        title: "Kertas Senja (Short Film)",
+        category: "CINEMATOGRAPHY",
+        mode: "GRADE",
+        year: "2025",
+        role: "Director of Photography",
+        spec1Label: "CAMERA",
+        spec1: "ARRI Amira",
+        spec2Label: "LENS",
+        spec2: "Canon K35 Vintage Primes",
+        spec3Label: "COLOR PIPE",
+        spec3: "Kodak Vision3 500T",
+        imageSrc: "",
+        palette: ["#0D3B2E", "#15803D", "#FEF08A"],
+        notes: "Naturalistic daylight interior study captured with vintage K35 lenses for organic blooming highlights and gentle skin tones."
+      },
+      {
+        id: "grade-solstice",
+        locked: true,
+        title: "Solstice Archipelagos // DI",
+        category: "COLOR GRADING",
+        mode: "GRADE",
+        year: "2025",
+        role: "Lead Finishing Colorist",
+        spec1Label: "CAMERA",
+        spec1: "RED Komodo-X",
+        spec2Label: "LENS",
+        spec2: "Leica R Summilux 50mm",
+        spec3Label: "COLOR PIPE",
+        spec3: "ACEScct / Kodak 2383",
+        imageSrc: "",
+        palette: ["#78350F", "#D97706", "#FEF9C3"],
+        notes: "Graded in DaVinci Resolve Studio — drag the comparison slider above to inspect RAW Log-C footage against the final finishing grade."
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       3. MULTI-LAYER REAL MUSIC ENGINE + LIVE AUDIO VISUALIZER & TIMECODE
+       ------------------------------------------------------------------------ */
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let isMuted = false;
+    let activeView = "home";
+    let currentWorkFilter = "ALL";
+    let playbackMode = "NONE";
+
+    const corsAudioEl = document.getElementById("realAudioPlayer");
+    const streamAudioEl = document.getElementById("streamAudioPlayer");
+    let audioEl = corsAudioEl;      // elemen yang sedang aktif
+    let playToken = 0;              // pembatal proses load yang sudah usang
+    let loadedTrackId = -1;         // lagu yang siap di-resume
+    const itunesCache = {};
+    const customMp3Map = {};
+
+    let audioCtx = null;
+    let analyserNode = null;
+    let mediaElementSource = null;
+    let visualizerRafId = null;
+
+    let stepTimer = null;
+    let synthProgressTimer = null;
+    let stepCounter = 0;
+    let synthElapsedSec = 0;
+
+    function initAudioGraph() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      if (!analyserNode && audioCtx) {
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 64;
+        analyserNode.smoothingTimeConstant = 0.82;
+      }
+      if (!mediaElementSource && corsAudioEl && audioCtx) {
+        try {
+          mediaElementSource = audioCtx.createMediaElementSource(corsAudioEl);
+          mediaElementSource.connect(analyserNode);
+          analyserNode.connect(audioCtx.destination);
+        } catch (err) {
+          // Safe fallback if already connected
+        }
+      }
+    }
+
+    function startVisualizerLoop() {
+      if (visualizerRafId) cancelAnimationFrame(visualizerRafId);
+      const dataArray = analyserNode ? new Uint8Array(analyserNode.frequencyBinCount) : null;
+      const bars = [
+        document.getElementById("eqBar1"),
+        document.getElementById("eqBar2"),
+        document.getElementById("eqBar3"),
+        document.getElementById("eqBar4")
+      ];
+
+      function tick() {
+        if (!isPlaying) {
+          bars.forEach((b) => { if (b) b.style.transform = "scaleY(0.22)"; });
+          document.documentElement.style.setProperty("--audio-pulse", "1");
+          return;
+        }
+
+        let bassEnergy = 0.25;
+        if (analyserNode && dataArray && playbackMode !== "SYNTH" && audioEl === corsAudioEl) {
+          analyserNode.getByteFrequencyData(dataArray);
+          bassEnergy = ((dataArray[1] || 0) + (dataArray[2] || 0)) / 510;
+          bars.forEach((bar, i) => {
+            if (!bar) return;
+            const val = (dataArray[i * 2 + 1] || 45) / 255;
+            bar.style.transform = `scaleY(${Math.max(0.22, val * 1.15).toFixed(2)})`;
+          });
+        } else {
+          const now = performance.now() / 180;
+          bassEnergy = 0.22 + Math.abs(Math.sin(now)) * 0.25;
+          bars.forEach((bar, i) => {
+            if (!bar) return;
+            const wave = 0.28 + Math.abs(Math.sin(now + i * 0.9)) * 0.72;
+            bar.style.transform = `scaleY(${wave.toFixed(2)})`;
+          });
+        }
+
+        const pulseScale = 1 + bassEnergy * 0.045;
+        document.documentElement.style.setProperty("--audio-pulse", pulseScale.toFixed(4));
+        visualizerRafId = requestAnimationFrame(tick);
+      }
+
+      visualizerRafId = requestAnimationFrame(tick);
+    }
+
+    function playSynthNote(freq, waveType, filterFreq, durationSec) {
+      if (!audioCtx || !isPlaying) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const subOsc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gainNode = audioCtx.createGain();
+
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now);
+
+        subOsc.type = "sine";
+        subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(filterFreq, now);
+        filter.Q.setValueAtTime(2.0, now);
+
+        const vol = isMuted ? 0.0001 : 0.13;
+        gainNode.gain.setValueAtTime(0.0008, now);
+        gainNode.gain.exponentialRampToValueAtTime(vol, now + 0.035);
+        gainNode.gain.exponentialRampToValueAtTime(0.0005, now + durationSec);
+
+        const topOsc = audioCtx.createOscillator();
+        topOsc.type = "triangle";
+        topOsc.frequency.setValueAtTime(freq * 2, now);
+        topOsc.connect(filter);
+        topOsc.start(now);
+        topOsc.stop(now + durationSec + 0.02);
+
+        osc.connect(filter);
+        subOsc.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start(now);
+        subOsc.start(now);
+        osc.stop(now + durationSec + 0.02);
+        subOsc.stop(now + durationSec + 0.02);
+      } catch (e) {
+        // Ignore transient oscillator errors
+      }
+    }
+
+    function startSynthLoop(track) {
+      stopSynthLoop();
+      initAudioGraph();
+      playbackMode = "SYNTH";
+      updateSourceBadge("AMBIENT SYNTH");
+
+      const stepMs = (60 / track.synth.tempo / 2) * 1000;
+      stepCounter = 0;
+
+      playSynthNote(track.synth.notes[0], track.synth.wave, track.synth.filterFreq, (stepMs / 1000) * 1.45);
+      stepCounter++;
+
+      stepTimer = setInterval(() => {
+        if (!isPlaying) return;
+        const noteFreq = track.synth.notes[stepCounter % track.synth.notes.length];
+        playSynthNote(noteFreq, track.synth.wave, track.synth.filterFreq, (stepMs / 1000) * 1.45);
+        stepCounter++;
+      }, stepMs);
+
+      document.getElementById("timeTotal").textContent = "0:30";
+      synthProgressTimer = setInterval(() => {
+        if (!isPlaying) return;
+        synthElapsedSec = (synthElapsedSec + 0.25) % 30;
+        const pct = (synthElapsedSec / 30) * 100;
+        document.getElementById("musicProgressBar").style.width = `${pct}%`;
+        document.getElementById("timeElapsed").textContent = formatSeconds(synthElapsedSec);
+      }, 250);
+    }
+
+    function stopSynthLoop() {
+      if (stepTimer) {
+        clearInterval(stepTimer);
+        stepTimer = null;
+      }
+      if (synthProgressTimer) {
+        clearInterval(synthProgressTimer);
+        synthProgressTimer = null;
+      }
+    }
+
+    function itunesJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = "itunesCb_" + Math.random().toString(36).slice(2);
+        const script = document.createElement("script");
+        const cleanup = () => { clearTimeout(timer); delete window[cb]; script.remove(); };
+        const timer = setTimeout(() => { cleanup(); reject(new Error("JSONP timeout")); }, 6000);
+        window[cb] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error("JSONP error")); };
+        script.src = `${url}&callback=${cb}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function itunesSearch(params) {
+      const url = `https://itunes.apple.com/search?${params}`;
+      let data = null;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 6000);
+        const response = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(t);
+        data = await response.json();
+      } catch (err) {
+        try { data = await itunesJsonp(url); } catch (e2) { data = null; }
+      }
+      return data && Array.isArray(data.results) ? data.results : null; // null = gagal jaringan
+    }
+
+    function rankItunesMatches(results, track) {
+      const norm = (x) => (x || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      const title = norm(track.title);
+      const artist = norm(track.artist);
+      const pool = results.filter((i) => i.previewUrl);
+      const byArtist = (i) => norm(i.artistName).includes(artist);
+      const exact = pool.filter((i) => norm(i.trackName) === title && byArtist(i));
+      const partial = pool.filter((i) => !exact.includes(i) && norm(i.trackName).includes(title) && byArtist(i));
+      const strong = [...exact, ...partial];
+      if (strong.length) return strong;
+      // pilihan terakhir: judul sama persis, artis boleh beda ejaan
+      return pool.filter((i) => norm(i.trackName) === title);
+    }
+
+    async function fetchItunesTrackData(track) {
+      if (itunesCache[track.id] !== undefined) {
+        return itunesCache[track.id];
+      }
+      const base = "media=music&entity=song";
+      const attempts = [
+        `term=${encodeURIComponent(track.title + " " + track.artist)}&${base}&limit=15`,
+        // semua lagu milik artis (sampai 200) lalu disaring per judul: menangkap judul pendek seperti "BLUE"
+        `term=${encodeURIComponent(track.artist)}&attribute=artistTerm&${base}&limit=200`,
+        `term=${encodeURIComponent(track.title + " " + track.artist)}&${base}&limit=15&country=ID`
+      ];
+      let networkFailed = true;
+      for (const params of attempts) {
+        const results = await itunesSearch(params);
+        if (results === null) continue;
+        networkFailed = false;
+        const ranked = rankItunesMatches(results, track);
+        if (ranked.length) {
+          const payload = {
+            candidates: ranked.slice(0, 3).map((i) => ({
+              previewUrl: i.previewUrl,
+              artworkUrl: i.artworkUrl100 ? i.artworkUrl100.replace("100x100bb", "300x300bb") : ""
+            }))
+          };
+          itunesCache[track.id] = payload;
+          return payload;
+        }
+      }
+      if (!networkFailed) itunesCache[track.id] = null; // memang tidak ada; gagal jaringan tidak di-cache
+      return null;
+    }
+
+    // Memutar lewat play() langsung (memicu load meski preload="none"), dengan timeout.
+    async function tryPlayAudioSource(srcUrl, modeLabel, token, el, timeoutMs = 7000) {
+      if (!srcUrl) throw new Error("Empty source");
+      if (audioEl !== el) { try { audioEl.pause(); } catch (e) {} }
+      audioEl = el;
+      el.pause();
+      el.src = srcUrl;
+      el.muted = isMuted;
+      let timer;
+      try {
+        await Promise.race([
+          el.play(),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), timeoutMs); })
+        ]);
+      } catch (err) {
+        // bersihkan elemen hanya kalau percobaan ini masih yang terbaru
+        if (token === playToken) {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+      playbackMode = modeLabel;
+      return true;
+    }
+
+    async function startTrackPlayback(track) {
+      const token = ++playToken;
+      const stale = () => token !== playToken || !isPlaying || currentTrackIndex !== track.id;
+
+      stopSynthLoop();
+      corsAudioEl.pause();
+      streamAudioEl.pause();
+      loadedTrackId = -1;
+      initAudioGraph();
+
+      updateNowPlayingCard(track, null);
+      updateSourceBadge("LOADING...");
+
+      // Coba satu URL: elemen CORS dulu (visualizer asli), lalu elemen non-CORS.
+      const attempt = async (url, mode, badge, elements, timeoutMs) => {
+        for (const el of elements) {
+          try {
+            await tryPlayAudioSource(url, mode, token, el, timeoutMs);
+            if (stale()) return "stale";
+            updateSourceBadge(badge);
+            loadedTrackId = track.id;
+            startVisualizerLoop();
+            return "ok";
+          } catch (e) {
+            console.warn("[audio] gagal:", mode, url, e && (e.name + ": " + e.message));
+            if (stale()) return "stale";
+          }
+        }
+        return "fail";
+      };
+
+      // 1. MP3 yang diunggah user
+      if (customMp3Map[track.id]) {
+        const r = await attempt(customMp3Map[track.id].url, "CUSTOM MP3", "FULL MP3", [corsAudioEl, streamAudioEl], 5000);
+        if (r !== "fail") return;
+      }
+
+      // 2. File lokal (opsional)
+      if (USE_LOCAL_AUDIO_FOLDER && track.localPath) {
+        const r = await attempt(track.localPath, "LOCAL MP3", "LOCAL MP3", [corsAudioEl, streamAudioEl], 3500);
+        if (r !== "fail") return;
+      }
+
+      // 3. Preview resmi Apple Music: coba tiap kandidat sampai ada yang bunyi
+      const streamData = await fetchItunesTrackData(track);
+      if (stale()) return;
+
+      if (streamData && streamData.candidates) {
+        for (const cand of streamData.candidates) {
+          updateNowPlayingCard(track, cand.artworkUrl);
+          const r = await attempt(cand.previewUrl, "STREAM PREVIEW", "OFFICIAL STREAM", [streamAudioEl], 8000);
+          if (r !== "fail") return;
+        }
+      } else {
+        console.warn("[audio] preview iTunes tidak ditemukan / pencarian gagal untuk:", track.title, track.artist);
+      }
+
+      // 4. Synth sebagai cadangan terakhir
+      if (!stale()) {
+        showToast("Preview resmi tidak bisa dimuat — memakai synth");
+        loadedTrackId = track.id;
+        startSynthLoop(track);
+        startVisualizerLoop();
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       4. DYNAMIC THEME, NOW PLAYING BAR & PLAYLIST UI ENGINE
+       ------------------------------------------------------------------------ */
+    function formatSeconds(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+    }
+
+    function updateSourceBadge(label) {
+      const badge = document.getElementById("audioSourceBadge");
+      if (badge) badge.textContent = label;
+    }
+
+    function updateNowPlayingCard(track, artworkUrl) {
+      document.getElementById("nowPlayingTitle").textContent = track.title;
+      document.getElementById("nowPlayingArtist").textContent = track.artist;
+
+      const ytLink = document.getElementById("ytFullLink");
+      if (ytLink) {
+        ytLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(track.searchQuery)}`;
+      }
+
+      const coverImg = document.getElementById("nowPlayingCover");
+      const discIcon = document.getElementById("nowPlayingFallbackDisc");
+      if (artworkUrl) {
+        coverImg.src = artworkUrl;
+        coverImg.classList.remove("hidden");
+        discIcon.classList.add("hidden");
+      } else {
+        coverImg.classList.add("hidden");
+        discIcon.classList.remove("hidden");
+      }
+    }
+
+    function applyVisualTheme(themeObj, isDefault = false) {
+      const root = document.documentElement;
+
+      root.style.setProperty("--bg-primary", themeObj.bgPrimary);
+      root.style.setProperty("--card-bg", themeObj.cardBg);
+      root.style.setProperty("--card-text", themeObj.cardText);
+      root.style.setProperty("--card-muted", themeObj.cardMuted);
+      root.style.setProperty("--card-border", themeObj.cardBorder);
+      root.style.setProperty("--accent-primary", themeObj.accentPrimary);
+      root.style.setProperty("--accent-label", themeObj.accentLabel);
+      root.style.setProperty("--text-primary", themeObj.textPrimary);
+      root.style.setProperty("--text-body", themeObj.textBody);
+      root.style.setProperty("--line-color", themeObj.lineColor);
+      root.style.setProperty("--shadow-offset", themeObj.shadowOffset);
+      root.style.setProperty("--font-display", themeObj.fontDisplay);
+      root.style.setProperty("--font-mono", themeObj.fontMono);
+      root.style.setProperty("--portrait-filter", FIXED_PORTRAIT_FILTER || themeObj.portraitFilter);
+      root.style.setProperty("--portrait-glow", themeObj.portraitGlow);
+      root.style.setProperty("--ring-speed", themeObj.orbitSpeed);
+
+      if (themeObj.portraitSrc) {
+        setArtistPortraitSource(themeObj.portraitSrc);
+      }
+
+      document.getElementById("themeBadgeTop").textContent = `LUT: ${themeObj.moodName.toUpperCase()}`;
+      document.getElementById("portraitMoodTag").textContent = `35MM // ${themeObj.moodName.toUpperCase()}`;
+      if (themeObj.lensTag) {
+        document.getElementById("lensSpecTag").textContent = themeObj.lensTag;
+      }
+
+      const resetBtn = document.getElementById("resetLutBtn");
+      if (resetBtn) {
+        if (isDefault) resetBtn.classList.add("hidden");
+        else resetBtn.classList.remove("hidden");
+      }
+
+      updateFilterButtonStyles();
+    }
+
+    function resetToDefaultTheme() {
+      applyVisualTheme(DEFAULT_REFERENCE_THEME, true);
+      showToast("Visual palette reset to Cobalt Cinema.");
+    }
+
+    function selectAndToggleTrack(index) {
+      const isSameTrack = currentTrackIndex === index;
+
+      if (isSameTrack && isPlaying) {
+        isPlaying = false;
+        playToken++;                 // batalkan proses load yang masih jalan
+        corsAudioEl.pause();
+        streamAudioEl.pause();
+        stopSynthLoop();
+        updatePlaybackUI();
+        return;
+      }
+
+      // Resume: lanjut dari posisi terakhir, bukan mulai ulang
+      if (isSameTrack && !isPlaying && loadedTrackId === index) {
+        isPlaying = true;
+        initAudioGraph();
+        updatePlaybackUI();
+        if (playbackMode === "SYNTH") {
+          startSynthLoop(TRACKS[index]);
+        } else {
+          audioEl.play().catch(() => startTrackPlayback(TRACKS[index]));
+        }
+        startVisualizerLoop();
+        return;
+      }
+
+      if (!isSameTrack) {
+        synthElapsedSec = 0;
+        document.getElementById("musicProgressBar").style.width = "0%";
+        document.getElementById("timeElapsed").textContent = "0:00";
+      }
+
+      currentTrackIndex = index;
+      isPlaying = true;
+      const track = TRACKS[currentTrackIndex];
+
+      applyVisualTheme({
+        ...track.theme,
+        moodName: track.moodName,
+        lensTag: track.lensTag,
+        portraitSrc: track.portraitSrc
+      }, false);
+
+      updatePlaybackUI();
+      startTrackPlayback(track);
+    }
+
+    function toggleCurrentTrack() {
+      selectAndToggleTrack(currentTrackIndex);
+    }
+
+    function playNextTrack() {
+      const nextIdx = (currentTrackIndex + 1) % TRACKS.length;
+      isPlaying = false;
+      selectAndToggleTrack(nextIdx);
+    }
+
+    function playPreviousTrack() {
+      const prevIdx = (currentTrackIndex - 1 + TRACKS.length) % TRACKS.length;
+      isPlaying = false;
+      selectAndToggleTrack(prevIdx);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      corsAudioEl.muted = isMuted;
+      streamAudioEl.muted = isMuted;
+      document.getElementById("volIconOn").classList.toggle("hidden", isMuted);
+      document.getElementById("volIconOff").classList.toggle("hidden", !isMuted);
+      showToast(isMuted ? "Audio muted" : "Audio unmuted");
+    }
+
+    function handleSeekClick(event) {
+      const bar = document.getElementById("seekBarContainer");
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+
+      if (playbackMode !== "SYNTH" && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        audioEl.currentTime = ratio * audioEl.duration;
+      } else {
+        synthElapsedSec = ratio * 30;
+        document.getElementById("musicProgressBar").style.width = `${ratio * 100}%`;
+        document.getElementById("timeElapsed").textContent = formatSeconds(synthElapsedSec);
+      }
+    }
+
+    function updatePlaybackUI() {
+      const body = document.body;
+      const track = TRACKS[currentTrackIndex];
+      const miniLabel = document.getElementById("miniPlayerLabel");
+      const miniBtn = document.getElementById("miniPlayToggle");
+      const statusInd = document.getElementById("trackStatusIndicator");
+
+      if (isPlaying) {
+        body.classList.add("is-playing");
+        miniLabel.textContent = `${track.num} // ${track.title.toUpperCase()} — ${track.artist}`;
+        miniBtn.textContent = "PAUSE";
+        statusInd.textContent = track.moodName.toUpperCase();
+      } else {
+        body.classList.remove("is-playing");
+        miniLabel.textContent = `PAUSED: ${track.title.toUpperCase()} — ${track.artist}`;
+        miniBtn.textContent = "PLAY";
+        statusInd.textContent = "PAUSED";
+      }
+
+      renderPlaylist();
+    }
+
+    function renderPlaylist() {
+      const container = document.getElementById("playlistContainer");
+      if (!container) return;
+
+      container.innerHTML = TRACKS.map((track, idx) => {
+        const isCurrent = idx === currentTrackIndex;
+        const isTrackPlaying = isCurrent && isPlaying;
+        const hasCustomFile = Boolean(customMp3Map[track.id]);
+
+        return `
+          <div
+            onclick="selectAndToggleTrack(${idx})"
+            class="song-row ${isCurrent ? "active-track" : ""} flex items-center justify-between px-3.5 py-2 cursor-pointer select-none"
+          >
+            <div class="flex items-center gap-2.5 min-w-0 pr-3">
+              <span class="font-tech text-[10px] font-bold opacity-65 shrink-0">${track.num}</span>
+              <div class="min-w-0">
+                <div class="font-sans font-bold text-xs sm:text-[13px] leading-tight truncate flex items-center gap-1.5">
+                  <span>${track.title}</span>
+                  ${hasCustomFile ? '<span class="px-1 py-[0.5px] rounded text-[8px] font-tech uppercase border border-current opacity-80">MP3</span>' : ""}
+                  ${isTrackPlaying ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-current animate-ping"></span>' : ""}
+                </div>
+                <div class="font-tech text-[10px] truncate mt-0.5" style="color: var(--card-muted);">
+                  ${track.artist}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="event.stopPropagation(); selectAndToggleTrack(${idx})"
+              class="play-btn ${isTrackPlaying ? "active" : ""} shrink-0 px-2.5 py-1 rounded text-[10px] font-tech font-bold tracking-wider uppercase cursor-pointer"
+            >
+              ${isTrackPlaying ? "PAUSE" : "PLAY"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ------------------------------------------------------------------------
+       5. LOCAL .MP3 UPLOAD MODAL & AUTO-MATCHING ENGINE
+       ------------------------------------------------------------------------ */
+    function openMp3Modal() {
+      renderMp3SlotList();
+      const modal = document.getElementById("mp3UploadModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeMp3Modal() {
+      const modal = document.getElementById("mp3UploadModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderMp3SlotList() {
+      const list = document.getElementById("mp3SlotList");
+      if (!list) return;
+
+      list.innerHTML = TRACKS.map((track) => {
+        const loaded = customMp3Map[track.id];
+        return `
+          <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold truncate">${track.num}. ${track.title} — <span class="opacity-75 font-normal">${track.artist}</span></div>
+              <div class="font-tech text-[10px] truncate opacity-75">
+                ${loaded ? `Loaded: ${loaded.fileName}` : (USE_LOCAL_AUDIO_FOLDER ? `Default path: ${track.localPath}` : "Default: official Apple Music preview")}
+              </div>
+            </div>
+            <label
+              class="shrink-0 px-2.5 py-1 rounded border font-tech text-[10px] font-bold uppercase cursor-pointer hover:opacity-80"
+              style="border-color: var(--card-text);"
+            >
+              ${loaded ? "CHANGE" : "CHOOSE"}
+              <input
+                type="file"
+                accept="audio/*"
+                onchange="handleSingleSlotMp3(${track.id}, event)"
+                class="hidden"
+              />
+            </label>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleSingleSlotMp3(trackId, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (customMp3Map[trackId] && customMp3Map[trackId].url) {
+        URL.revokeObjectURL(customMp3Map[trackId].url);
+      }
+      customMp3Map[trackId] = {
+        url: URL.createObjectURL(file),
+        fileName: file.name
+      };
+      renderMp3SlotList();
+      renderPlaylist();
+      showToast(`Loaded "${file.name}" for ${TRACKS[trackId].title}`);
+
+      if (currentTrackIndex === trackId && isPlaying) {
+        startTrackPlayback(TRACKS[trackId]);
+      }
+    }
+
+    function handleBulkMp3Upload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let matchedCount = 0;
+
+      files.forEach((file) => {
+        const cleanName = file.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const matchedTrack = TRACKS.find((t) => {
+          const cleanTitle = t.title.toLowerCase().replace(/[^a-z0-9]/g, "");
+          return cleanName.includes(cleanTitle);
+        });
+        if (matchedTrack) {
+          if (customMp3Map[matchedTrack.id] && customMp3Map[matchedTrack.id].url) {
+            URL.revokeObjectURL(customMp3Map[matchedTrack.id].url);
+          }
+          customMp3Map[matchedTrack.id] = {
+            url: URL.createObjectURL(file),
+            fileName: file.name
+          };
+          matchedCount++;
+        }
+      });
+
+      renderMp3SlotList();
+      renderPlaylist();
+      showToast(`Auto-matched ${matchedCount} of ${files.length} audio file(s).`);
+
+      if (customMp3Map[currentTrackIndex] && isPlaying) {
+        startTrackPlayback(TRACKS[currentTrackIndex]);
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       6. SPA VIEW NAVIGATION (Home, Work, Contact)
+       ------------------------------------------------------------------------ */
+    function navigateTo(viewName) {
+      activeView = viewName;
+
+      document.querySelectorAll(".spa-view").forEach((el) => {
+        el.classList.remove("active-view");
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.add("active-view");
+      }
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        const isMatch = btn.getAttribute("data-nav") === viewName;
+        if (isMatch) {
+          btn.classList.remove("opacity-75");
+          btn.classList.add("opacity-100");
+          btn.style.backgroundColor = "rgba(255, 255, 255, 0.14)";
+          btn.style.textDecoration = "underline";
+          btn.style.textUnderlineOffset = "5px";
+        } else {
+          btn.classList.add("opacity-75");
+          btn.classList.remove("opacity-100");
+          btn.style.backgroundColor = "transparent";
+          btn.style.textDecoration = "none";
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       7. WORK ARCHIVE RENDERING & MODAL INSPECTOR
+       ------------------------------------------------------------------------ */
+    function filterWorks(category) {
+      currentWorkFilter = category;
+      updateFilterButtonStyles();
+      renderWorksGrid();
+    }
+
+    function updateFilterButtonStyles() {
+      document.querySelectorAll(".work-filter-btn").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-filter") === currentWorkFilter;
+        if (isSelected) {
+          btn.style.backgroundColor = "var(--accent-primary)";
+          btn.style.color = "var(--bg-primary)";
+          btn.style.borderColor = "var(--accent-primary)";
+        } else {
+          btn.style.backgroundColor = "transparent";
+          btn.style.color = "var(--text-primary)";
+          btn.style.borderColor = "var(--line-color)";
+        }
+      });
+    }
+
+    function renderWorksGrid() {
+      const grid = document.getElementById("worksGrid");
+      if (!grid) return;
+
+      const filtered = currentWorkFilter === "ALL"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === currentWorkFilter);
+
+      grid.innerHTML = filtered.map((proj, idx) => {
+        const isLocked = Boolean(proj.locked);
+        const actionBadge = isLocked
+          ? "LOCKED"
+          : proj.mode === "STILL"
+            ? "VIEW PHOTO →"
+            : proj.mode === "DESIGN"
+              ? "VIEW DESIGN →"
+              : "INSPECT GRADE →";
+
+        const lockOverlayHtml = `
+          <div class="locked-overlay absolute inset-0 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[2px] text-white select-none">
+            <div class="w-10 h-10 rounded-full border border-white/40 bg-black/45 flex items-center justify-center mb-1.5 shadow-lg">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <span class="font-tech text-[10px] font-bold tracking-[0.22em] uppercase">LOCKED</span>
+            <span class="font-tech text-[8px] opacity-70 tracking-widest uppercase mt-0.5">ARCHIVE IN PROGRESS</span>
+          </div>
+        `;
+
+        return `
+        <article
+          onclick="openProjectModal('${proj.id}')"
+          class="group rounded-xl border p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1 transition-all ${isLocked ? "opacity-90" : ""}"
+          style="border-color: var(--line-color); background-color: var(--bg-elevated);"
+        >
+          <div
+            class="relative w-full aspect-video rounded-lg overflow-hidden mb-3.5 border"
+            style="border-color: var(--line-color); background: linear-gradient(135deg, ${proj.palette[0]} 0%, ${proj.palette[1]} 65%, ${proj.palette[2]} 100%);"
+          >
+            ${!isLocked && proj.imageSrc ? `
+              <img
+                src="${proj.imageSrc}"
+                alt="${proj.title}"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+            ` : `
+              <div class="absolute inset-0 opacity-35 mix-blend-screen bg-[radial-gradient(circle_at_72%_32%,rgba(255,255,255,0.85),transparent_48%)]"></div>
+              <div class="absolute inset-x-0 top-1/2 h-[1px] bg-white/25 transform -translate-y-1/2"></div>
+              ${isLocked ? lockOverlayHtml : ""}
+            `}
+            <div class="absolute top-2 left-2.5 z-10 font-tech text-[9px] font-bold px-2 py-0.5 rounded bg-black/65 text-white">
+              ${String(idx + 1).padStart(2, "0")} // ${isLocked ? "????" : proj.year}
+            </div>
+            <!-- 3-Color Swatch Dots -->
+            <div class="absolute bottom-2 left-2.5 z-10 flex items-center gap-1 bg-black/65 px-1.5 py-1 rounded">
+              ${proj.palette.map((hex) => `<span class="w-2.5 h-2.5 rounded-full border border-white/40" style="background-color:${hex};"></span>`).join("")}
+            </div>
+            <div class="absolute bottom-2 right-2.5 z-10 font-tech text-[9px] font-bold px-2 py-0.5 rounded bg-black/65 text-white group-hover:scale-105 transition-transform">
+              ${actionBadge}
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-tech text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent-label);">
+                ${proj.category}
+              </span>
+              <span class="font-tech text-[10px] opacity-70">${isLocked ? "???" : proj.role}</span>
+            </div>
+            <h3 class="font-editorial text-xl font-bold leading-snug tracking-wide" style="color: var(--accent-primary);">
+              ${isLocked ? "???" : proj.title}
+            </h3>
+            <p class="font-tech text-[11px] opacity-80 mt-1 line-clamp-2">
+              ${isLocked ? "??? • ???" : `${proj.spec1} • ${proj.spec2}`}
+            </p>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    function setCinemaAspect(ratio) {
+      const container = document.getElementById("gradeCompareContainer");
+      const scopeBtn = document.getElementById("aspectScopeBtn");
+      const flatBtn = document.getElementById("aspectFlatBtn");
+      if (!container) return;
+
+      container.classList.remove("aspect-[21/9]", "aspect-[16/9]", "aspect-[4/3]");
+
+      if (ratio === "4.3") {
+        container.classList.add("aspect-[4/3]");
+      } else if (ratio === "1.85") {
+        container.classList.add("aspect-[16/9]");
+        flatBtn.style.backgroundColor = "var(--card-text)";
+        flatBtn.style.color = "var(--card-bg)";
+        scopeBtn.style.backgroundColor = "transparent";
+        scopeBtn.style.color = "var(--card-text)";
+      } else {
+        container.classList.add("aspect-[21/9]");
+        scopeBtn.style.backgroundColor = "var(--card-text)";
+        scopeBtn.style.color = "var(--card-bg)";
+        flatBtn.style.backgroundColor = "transparent";
+        flatBtn.style.color = "var(--card-text)";
+      }
+    }
+
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      if (proj.locked) {
+        showToast(`LOCKED // ${proj.category} archive is coming soon.`);
+        return;
+      }
+
+      const isGradeMode = proj.mode === "GRADE";
+
+      document.getElementById("modalCategory").textContent = `${proj.category} // ${proj.year}`;
+      document.getElementById("modalTitle").textContent = proj.title;
+
+      document.getElementById("metaLabel1").textContent = proj.spec1Label || "CAMERA";
+      document.getElementById("modalCamera").textContent = proj.spec1;
+      document.getElementById("metaLabel2").textContent = proj.spec2Label || "LENS";
+      document.getElementById("modalLens").textContent = proj.spec2;
+      document.getElementById("metaLabel3").textContent = proj.spec3Label || "PROFILE";
+      document.getElementById("modalLut").textContent = proj.spec3;
+      document.getElementById("modalRole").textContent = proj.role;
+      document.getElementById("modalNotes").textContent = proj.notes;
+
+      const swatchContainer = document.getElementById("modalPaletteSwatches");
+      if (swatchContainer) {
+        swatchContainer.innerHTML = proj.palette.map((hex) => `
+          <span
+            title="Palette Swatch ${hex}"
+            class="px-2 py-0.5 rounded text-[9px] font-tech font-bold border border-black/25 text-white shadow-sm"
+            style="background-color: ${hex};"
+          >
+            ${hex}
+          </span>
+        `).join("");
+      }
+
+      const aspectControls = document.getElementById("aspectControlGroup");
+      const compareBox = document.getElementById("gradeCompareContainer");
+      const rawLayer = document.getElementById("modalRawLogLayer");
+      const sliderHandle = document.getElementById("gradeSliderHandle");
+      const badgeRaw = document.getElementById("badgeRawLog");
+      const badgeFinal = document.getElementById("badgeFinalGrade");
+      const badgeHint = document.getElementById("badgeDragHint");
+
+      const gradientStyle = `linear-gradient(125deg, ${proj.palette[0]} 0%, ${proj.palette[1]} 55%, ${proj.palette[2]} 100%)`;
+      const finalLayer = document.getElementById("modalFinalGradeLayer");
+
+      if (proj.imageSrc) {
+        finalLayer.style.background = gradientStyle;
+        finalLayer.innerHTML = `<img src="${proj.imageSrc}" alt="${proj.title}" onerror="this.style.display='none'" class="w-full h-full object-cover object-center" />`;
+        rawLayer.style.background = gradientStyle;
+        rawLayer.innerHTML = `<img src="${proj.imageSrc}" alt="${proj.title} Raw" onerror="this.style.display='none'" class="w-full h-full object-cover object-center" />`;
+      } else {
+        finalLayer.innerHTML = "";
+        rawLayer.innerHTML = "";
+        finalLayer.style.background = gradientStyle;
+        rawLayer.style.background = gradientStyle;
+      }
+
+      if (isGradeMode) {
+        aspectControls.classList.remove("hidden");
+        setCinemaAspect("2.39");
+        compareBox.classList.add("cursor-ew-resize");
+        rawLayer.classList.remove("hidden");
+        sliderHandle.classList.remove("hidden");
+        badgeRaw.classList.remove("hidden");
+        badgeHint.classList.remove("hidden");
+        badgeFinal.textContent = "FINAL DI GRADE";
+        finalLayer.style.filter = "contrast(1.18) saturate(1.25)";
+        rawLayer.style.clipPath = "inset(0 50% 0 0)";
+        sliderHandle.style.left = "50%";
+      } else {
+        aspectControls.classList.add("hidden");
+        setCinemaAspect("4.3");
+        compareBox.classList.remove("cursor-ew-resize");
+        rawLayer.classList.add("hidden");
+        sliderHandle.classList.add("hidden");
+        badgeRaw.classList.add("hidden");
+        badgeHint.classList.add("hidden");
+        badgeFinal.textContent = proj.mode === "DESIGN" ? "DESIGN ARTWORK" : "FULL PHOTOGRAPH";
+        finalLayer.style.filter = "none";
+      }
+
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateGradeSliderPosition(clientX) {
+      const container = document.getElementById("gradeCompareContainer");
+      const rawLayer = document.getElementById("modalRawLogLayer");
+      if (!container || !rawLayer || rawLayer.classList.contains("hidden")) return;
+      const rect = container.getBoundingClientRect();
+      const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+      rawLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      document.getElementById("gradeSliderHandle").style.left = `${pct}%`;
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* ------------------------------------------------------------------------
+       8. CONTACT ACTIONS, LIVE STUDIO CLOCK & SMPTE TIMECODE
+       ------------------------------------------------------------------------ */
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = message;
+      toast.classList.remove("translate-y-16", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-16", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 2600);
+    }
+
+    async function copyEmailAddress() {
+      const email = "pratamaviriya6@gmail.com";
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (err) {
+        ok = false;
+      }
+      if (!ok) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = email;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(tempInput);
+      }
+      if (ok) {
+        document.getElementById("emailCopyHint").textContent = "Copied to clipboard!";
+        showToast("Copied: " + email);
+      } else {
+        document.getElementById("emailCopyHint").textContent = "Select & copy manually";
+        showToast("Couldn't copy automatically. Email: " + email);
+      }
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const f = event.target.elements;
+      const name = f["sender_name"].value.trim();
+      const email = f["sender_email"].value.trim();
+      const scope = f["scope"].value;
+      const brief = f["brief"].value.trim();
+      const subject = encodeURIComponent(`Commission inquiry — ${scope}`);
+      const body = encodeURIComponent(`Hi Dhamma,\n\nName: ${name}\nEmail: ${email}\nScope: ${scope}\n\n${brief}`);
+      window.location.href = `mailto:pratamaviriya6@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById("contactForm").classList.add("hidden");
+      document.getElementById("contactSuccessBox").classList.remove("hidden");
+      showToast("Opening your email app…");
+    }
+
+    function resetContactForm() {
+      document.getElementById("contactForm").reset();
+      document.getElementById("contactForm").classList.remove("hidden");
+      document.getElementById("contactSuccessBox").classList.add("hidden");
+    }
+
+    function startTelemetryClocks() {
+      let frameCount = 0;
+      setInterval(() => {
+        frameCount = (frameCount + 1) % 24;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        const ff = String(frameCount).padStart(2, "0");
+
+        const tcEl = document.getElementById("smpteTimecode");
+        if (tcEl) tcEl.textContent = `TC ${hh}:${mm}:${ss}:${ff}`;
+
+        const studioClock = document.getElementById("studioLocalClock");
+        if (studioClock && frameCount === 0) {
+          try {
+            const wibTime = new Intl.DateTimeFormat("en-GB", {
+              timeZone: "Asia/Jakarta",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false
+            }).format(now);
+            studioClock.textContent = `IDN STUDIO // ${wibTime} WIB`;
+          } catch (e) {
+            studioClock.textContent = `IDN STUDIO // ${hh}:${mm} WIB`;
+          }
+        }
+      }, 1000 / 24);
+    }
+
+    /* ------------------------------------------------------------------------
+       9. AUDIO ELEMENT LISTENERS, SLIDER DRAG & KEYBOARD SHORTCUTS
+       ------------------------------------------------------------------------ */
+    [corsAudioEl, streamAudioEl].forEach((el) => {
+      el.addEventListener("timeupdate", () => {
+        if (el !== audioEl || playbackMode === "SYNTH" || !Number.isFinite(el.duration) || el.duration <= 0) return;
+        const pct = (el.currentTime / el.duration) * 100;
+        document.getElementById("musicProgressBar").style.width = `${pct}%`;
+        document.getElementById("timeElapsed").textContent = formatSeconds(el.currentTime);
+        document.getElementById("timeTotal").textContent = formatSeconds(el.duration);
+      });
+
+      el.addEventListener("ended", () => {
+        if (el === audioEl && isPlaying) {
+          playNextTrack();
+        }
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyVisualTheme(DEFAULT_REFERENCE_THEME, true);
+      updateNowPlayingCard(TRACKS[0], null);
+      renderPlaylist();
+      renderWorksGrid();
+      navigateTo("home");
+      startTelemetryClocks();
+
+      const compareBox = document.getElementById("gradeCompareContainer");
+      let isDraggingSlider = false;
+      if (compareBox) {
+        compareBox.addEventListener("mousedown", (e) => {
+          isDraggingSlider = true;
+          updateGradeSliderPosition(e.clientX);
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (isDraggingSlider) updateGradeSliderPosition(e.clientX);
+        });
+        window.addEventListener("mouseup", () => {
+          isDraggingSlider = false;
+        });
+        compareBox.addEventListener("touchstart", (e) => {
+          if (e.touches[0]) updateGradeSliderPosition(e.touches[0].clientX);
+        }, { passive: true });
+        compareBox.addEventListener("touchmove", (e) => {
+          if (e.touches[0]) updateGradeSliderPosition(e.touches[0].clientX);
+        }, { passive: true });
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+      if (e.key === "Escape") {
+        closeProjectModal();
+        closeMp3Modal();
+        return;
+      }
+
+      if (isTyping) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;   // jangan bentrok dengan shortcut browser
+
+      const modalOpen =
+        !document.getElementById("projectModal").classList.contains("hidden") ||
+        !document.getElementById("mp3UploadModal").classList.contains("hidden");
+      if (modalOpen) return;
+
+      if (e.code === "Space") {
+        if (tag === "BUTTON" || tag === "A") return;     // biarkan spasi menekan tombol yang fokus
+        e.preventDefault();
+        toggleCurrentTrack();
+      } else if (e.key === "ArrowRight") {
+        playNextTrack();
+      } else if (e.key === "ArrowLeft") {
+        playPreviousTrack();
+      } else if (e.key === "1") {
+        navigateTo("home");
+      } else if (e.key === "2") {
+        navigateTo("work");
+      } else if (e.key === "3") {
+        navigateTo("contact");
+      }
+    });
+  </script>
+</body>
+</html>
