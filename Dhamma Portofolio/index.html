@@ -500,7 +500,7 @@
                 class="font-tech text-xs font-bold tracking-widest uppercase"
                 style="color: var(--accent-label);"
               >
-                FAV MUSIC (10)
+                FAV MUSIC (12)
               </span>
               <!-- 4-bar Audio-Reactive Equalizer -->
               <div class="flex items-end gap-[2.5px] h-3" aria-hidden="true">
@@ -1478,10 +1478,10 @@
       {
         id: 8,
         num: "09",
-        title: "XXL",
-        artist: "LANY",
-        searchQuery: "XXL LANY",
-        localPath: "audio/LANY/xxl.mp3",
+        title: "Hong Kong (feat. 王菲季候風)",
+        artist: "The Weeknd",
+        searchQuery: "Hong Kong (feat. 王菲季候風) The Weeknd",
+        localPath: "audio/The Weeknd/hongkong.mp3",
         portraitSrc: "assets/foto-profil/09-xxl.jpg",
         moodName: "Pacific Highway",
         lensTag: "KODAK 250D // 28MM",
@@ -1544,6 +1544,80 @@
           filterFreq: 1400,
           notes: [659.25, 659.25, 659.25, 329.63, 622.25, 622.25, 622.25, 311.13]
         }
+      }, 
+
+      {
+        id : 10,
+        num: "11",
+        title: "2112",
+        artist: "REALITY CLUB",
+        searchQuery: "2112 REALITY CLUB",
+        localPath: "audio/RC/2112.mp3",
+        portraitSrc: "assets/foto-profil/12-new.jpg",
+        moodName: "Golden Hour Devotion",
+        lensTag: "SONY 16-35mm F2.8 GM II",
+          theme: {
+          bgPrimary: "#4A1F0B",
+          cardBg: "#FCD9A0",
+          cardText: "#4A1F0B",
+          cardMuted: "rgba(74, 31, 11, 0.78)",
+          cardBorder: "rgba(74, 31, 11, 0.36)",
+          accentPrimary: "#FCD9A0",
+          accentLabel: "#FB923C",
+          textPrimary: "#FFF7ED",
+          textBody: "rgba(255, 247, 237, 0.85)",
+          lineColor: "rgba(252, 217, 160, 0.42)",
+          shadowOffset: "rgba(28, 10, 2, 0.5)",
+          fontDisplay: "'Playfair Display', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.35) saturate(1.2) contrast(1.12)",
+          portraitGlow: "rgba(252, 217, 160, 0.26)",
+          orbitSpeed: "22s"
+        },
+        synth: {
+          tempo: 92,
+          wave: "triangle",
+          filterFreq: 1100,
+          notes: [293.66, 369.99, 440.00, 554.37, 493.88, 440.00, 369.99, 329.63]
+        }
+
+      },
+
+      {
+        id : 11,
+        num: "12",
+        title: "OMG",
+        artist: "NewJeans",
+        searchQuery: "OMG NewJeans",
+        localPath: "audio/NewJeans/OMG.mp3",
+        portraitSrc: "assets/foto-profil/11-ayw.jpg",
+        moodName: "Golden Hour Devotion",
+        lensTag: "SONY 16-35mm F2.8 GM II",
+          theme: {
+          bgPrimary: "#4A1F0B",
+          cardBg: "#FCD9A0",
+          cardText: "#4A1F0B",
+          cardMuted: "rgba(74, 31, 11, 0.78)",
+          cardBorder: "rgba(74, 31, 11, 0.36)",
+          accentPrimary: "#FCD9A0",
+          accentLabel: "#FB923C",
+          textPrimary: "#FFF7ED",
+          textBody: "rgba(255, 247, 237, 0.85)",
+          lineColor: "rgba(252, 217, 160, 0.42)",
+          shadowOffset: "rgba(28, 10, 2, 0.5)",
+          fontDisplay: "'Playfair Display', Georgia, serif",
+          fontMono: "'Space Mono', monospace",
+          portraitFilter: "sepia(0.35) saturate(1.2) contrast(1.12)",
+          portraitGlow: "rgba(252, 217, 160, 0.26)",
+          orbitSpeed: "22s"
+        },
+        synth: {
+          tempo: 92,
+          wave: "triangle",
+          filterFreq: 1100,
+          notes: [293.66, 369.99, 440.00, 554.37, 493.88, 440.00, 369.99, 329.63]
+        }
+
       }
     ];
     //KARYA PORTO
@@ -1622,6 +1696,25 @@
         notes: "Neo-brutalist Swiss editorial grid system pairing high-contrast serif typography with technical monospace telemetry."
       },
       {
+        id: "design web",
+        locked:true,
+        title: "Desain web Orbit",
+        category: "DESIGN",
+        mode: "calm",
+        year: "2026",
+        role: "Designer",
+        spec1Label: "Ramah",
+            spec1: "Editorial & Poster System",
+        spec2Label: "SOFTWARE",
+        spec2: "Illustrator • Photoshop • Figma",
+        spec3Label: "DELIVERABLE",
+        spec3: "Print Zine & Key Visuals",
+        imageSrc: "assets/design/design-01.jpg",
+        palette: ["#0B5CF5", "#DCE82A", "#FF2A2A"],
+        notes: "Neo-brutalist Swiss editorial grid system pairing high-contrast serif typography with technical monospace telemetry."
+      
+      },
+      {
         id: "design-cover-art",
         locked: true,
         title: "Sonic Atmosphere — Cover Series",
@@ -1640,11 +1733,11 @@
         notes: "Custom typographic treatment and halation texture study designed for independent music releases and visual campaigns."
       },
       {
-        id: "cinema-kertas-senja",
-        locked: true,
+        id: "cinema-mendengar-alam",
+        locked: false,
         title: "DENGAR (Silent Movie)",
         category: "CINEMATOGRAPHY",
-        mode: "GRADE",
+        mode: "STILL",
         year: "2026",
         role: "Director of Photography",
         spec1Label: "CAMERA",
@@ -1652,8 +1745,9 @@
         spec2Label: "LENS",
         spec2: "Viltrox 23 mm F1.4",
         spec3Label: "Theme",
-        spec3: "Huma & Nature",
-        imageSrc: "",
+        spec3: "Human & Nature",
+        imageSrc: "assets/karya/dengar.png",
+        youtubeUrl: "https://youtu.be/IWOue6SxzDY?si=HRVg_dRgOc7Bi8bk",
         palette: ["#0D3B2E", "#15803D", "#FEF08A"],
         notes: "Naturalistic daylight interior study captured with vintage K35 lenses for organic blooming highlights and gentle skin tones."
       },
@@ -2528,6 +2622,7 @@
         return;
       }
 
+
       const isGradeMode = proj.mode === "GRADE";
 
       document.getElementById("modalCategory").textContent = `${proj.category} // ${proj.year}`;
@@ -2601,7 +2696,13 @@
         badgeFinal.textContent = proj.mode === "DESIGN" ? "DESIGN ARTWORK" : "FULL PHOTOGRAPH";
         finalLayer.style.filter = "none";
       }
-
+      const videoId = (proj.youtubeUrl || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1];
+      badgeFinal.classList.toggle("hidden", Boolean(videoId));
+      if (videoId) {
+                    if (isPlaying) toggleCurrentTrack(); // jeda musik
+                    setCinemaAspect("1.85");
+                    finalLayer.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}" title="${proj.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+                   }
       const modal = document.getElementById("projectModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -2618,6 +2719,7 @@
     }
 
     function closeProjectModal() {
+      document.getElementById("modalFinalGradeLayer").innerHTML = "";
       const modal = document.getElementById("projectModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
