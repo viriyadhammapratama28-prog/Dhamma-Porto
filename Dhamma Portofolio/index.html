@@ -483,13 +483,98 @@
         <!-- Two Editorial Bio Paragraphs -->
         <div class="space-y-2.5 font-tech text-xs sm:text-[13px] leading-relaxed max-w-xl mb-4" style="color: var(--text-body);">
           <p>
-            Haii, Kenalin aku Dhamma. Aku adalah seorang Photographer,Videographer sekaligus Editor dengan 4 tahun pengalaman yang saat ini memiliki fokus utama di Fotografi.        A visual artist specializing in the alchemy of post-production and the precision of cinematography. Based in Indonesia, working globally.
+            Haii, Kenalin nama aku Viriya Dhamma Pratama, biasa dipanggil Dhamma.Saat ini aku sedang menempuh pendidikan di Universitas Negeri Semarang jurusan Sistem Informasi.
+            Aku adalah seorang Photographer,Videographer sekaligus Editor dengan 4 tahun pengalaman yang saat ini memiliki fokus utama di Fotografi.       
           </p>
           <p>
-            Saat ini saya sedang menempuh pendidikan di Universitas Negeri Semarang dengan jurusan Sistem Informasi
-            I don’t just record footage; I curate atmospheres. My work is a study of contrast, pacing, and the unseen details that make a story feel real.
+           
+            
           </p>
         </div>
+
+        
+<!-- ===== SALIN DARI SINI ===== -->
+<style>
+  .pull-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:36rem;height:300px;margin-bottom:16px;font:13px 'Space Mono',monospace}
+  .pull{position:relative}
+  .pull-head{height:40px;display:grid;place-items:center;border-radius:8px 8px 3px 3px;background:var(--accent-primary,#dbe72f);color:var(--bg-primary,#0d3fb0);font-weight:700;position:relative;z-index:2}
+  .pull-roll{position:absolute;top:38px;left:6px;right:6px;height:0;overflow:hidden;background:#f4f1e8;color:#14213d;z-index:2;box-shadow:0 10px 18px #0004;display:flex;flex-direction:column;justify-content:flex-end}
+  .pull-roll ul{margin:0;padding:12px 14px 22px;line-height:2;flex:none;list-style:square inside}
+  .pull-bar{position:absolute;left:2px;right:2px;top:37px;height:8px;border-radius:8px;background:var(--accent-primary,#dbe72f);z-index:3}
+  .pull svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:4;pointer-events:none}
+  .pull path{fill:none;stroke:#f4f1e8;stroke-width:3;stroke-linecap:round}
+  .pull-knob{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:grab;touch-action:none;z-index:5}
+  .pull-knob::after{content:"";position:absolute;inset:12px;border-radius:50%;border:4px solid #f4f1e8;background:var(--bg-primary,#0d3fb0)}
+  .pull-knob:active{cursor:grabbing}
+  .pull-knob:focus-visible{outline:2px dashed #f4f1e8;border-radius:50%}
+</style>
+
+<div class="pull-row">
+  <div class="pull">
+    <div class="pull-head">Soft skill</div>
+    <div class="pull-roll"><ul><li>Komunikasi</li><li>Kerja sama tim</li><li>Kreativitas</li><li>Manajemen waktu</li></ul></div>
+    <div class="pull-bar"></div><svg aria-hidden="true"><path/></svg>
+    <button type="button" class="pull-knob" aria-label="Tarik dan tahan untuk melihat soft skill"></button>
+  </div>
+  <div class="pull">
+    <div class="pull-head">Hard skill</div>
+    <div class="pull-roll"><ul><li>Fotografi</li><li>Videografi</li><li>Video editing</li><li>Color grading</li></ul></div>
+    <div class="pull-bar"></div><svg aria-hidden="true"><path/></svg>
+    <button type="button" class="pull-knob" aria-label="Tarik dan tahan untuk melihat hard skill"></button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll(".pull").forEach((box) => {
+  const roll = box.querySelector(".pull-roll"), bar = box.querySelector(".pull-bar");
+  const path = box.querySelector("path"), knob = box.querySelector(".pull-knob");
+  const HEAD = 40, ROPE = 60;
+  const full = () => roll.firstElementChild.offsetHeight;
+  let h = 0, vh = 0;                       // tinggi gulungan
+  let x = null, y = HEAD + ROPE, vx = 0, vy = 0; // posisi bulatan
+  let held = false, keyed = false, px = 0, py = 0, gx = 0, gy = 0, frame = 0;
+
+  const spring = (pos, vel, goal, k, d) => { vel = (vel + (goal - pos) * k) * d; return [pos + vel, vel]; };
+
+  function tick() {
+    const cx = box.clientWidth / 2;
+    if (x === null) x = cx;
+    const goalH = held ? Math.max(0, Math.min(full(), py - HEAD - ROPE)) : keyed ? full() : 0;
+    [h, vh] = spring(h, vh, goalH, 0.16, 0.7);
+    const top = HEAD + Math.max(0, h);
+    [x, vx] = spring(x, vx, held ? px : cx, held ? 0.35 : 0.09, held ? 0.55 : 0.86);
+    [y, vy] = spring(y, vy, held ? py : top + ROPE, held ? 0.35 : 0.09, held ? 0.55 : 0.86);
+
+    roll.style.height = Math.max(0, h) + "px";
+    bar.style.transform = `translateY(${Math.max(0, h)}px)`;
+    const slack = Math.max(0, ROPE - Math.hypot(x - cx, y - top));
+    path.setAttribute("d", `M${cx} ${top + 6} Q${(cx + x) / 2 - vx * 3} ${(top + y) / 2 + slack * 0.6 - vy} ${x} ${y}`);
+    knob.style.transform = `translate(${x - 22}px,${y - 22}px)`;
+
+    const moving = Math.abs(vx) + Math.abs(vy) + Math.abs(vh) + Math.abs(goalH - h) > 0.1 || Math.abs(x - (held ? px : cx)) > 0.3;
+    frame = moving || held ? requestAnimationFrame(tick) : 0;
+  }
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  const local = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
+  knob.addEventListener("pointerdown", (e) => {
+    const [mx, my] = local(e);
+    gx = x - mx; gy = y - my; px = x; py = y; held = true;
+    knob.setPointerCapture(e.pointerId); box.style.zIndex = 20; wake();
+  });
+  knob.addEventListener("pointermove", (e) => {
+    if (!held) return;
+    const [mx, my] = local(e); px = mx + gx; py = my + gy;
+  });
+  const release = () => { held = false; keyed = false; box.style.zIndex = ""; wake(); };
+  ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach((n) => knob.addEventListener(n, release));
+  knob.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); keyed = true; wake(); } });
+  knob.addEventListener("keyup", release);
+  window.addEventListener("resize", () => { x = null; wake(); });
+  wake();
+});
+</script>
+<!-- ===== SAMPAI SINI ===== -->
 
         <!-- FAV MUSIC Interactive Theme-Switching Card (10 Favorite Songs) -->
         <div class="music-card rounded-xl p-4 sm:p-5 w-full max-w-xl">
@@ -1753,19 +1838,20 @@
       },
       {
         id: "grade-solstice",
-        locked: true,
-        title: "Solstice Archipelagos // DI",
+        locked: false,
+        title: "Sweet Spring // DI",
         category: "COLOR GRADING",
-        mode: "GRADE",
+        mode: "Still",
         year: "2025",
-        role: "Lead Finishing Colorist",
+        role: "Colorist",
         spec1Label: "CAMERA",
-        spec1: "RED Komodo-X",
+        spec1: "SONY Alpha 7C",
         spec2Label: "LENS",
-        spec2: "Leica R Summilux 50mm",
+        spec2: "Sony 50mm",
         spec3Label: "COLOR PIPE",
         spec3: "ACEScct / Kodak 2383",
         imageSrc: "",
+        youtubeUrl: "https://youtu.be/HRrTcGiGlxI",
         palette: ["#78350F", "#D97706", "#FEF9C3"],
         notes: "Graded in DaVinci Resolve Studio — drag the comparison slider above to inspect RAW Log-C footage against the final finishing grade."
       }
